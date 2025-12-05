@@ -1,0 +1,4 @@
+${PODS_ROOT}/Target Support Files/Pods-PasteBoardEasyCopy/Pods-PasteBoardEasyCopy-frameworks.sh
+${BUILT_PRODUCTS_DIR}/HotKey/HotKey.framework
+${BUILT_PRODUCTS_DIR}/Kingfisher/Kingfisher.framework
+${BUILT_PRODUCTS_DIR}/SQLite.swift/SQLite.framework

@@ -1,0 +1,1698 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0039AFB140E1F79AE297922569677FC8 /* PHLivePhotoView+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEFB84671E38361BAED3CD9EEDFA05D7 /* PHLivePhotoView+Kingfisher.swift */; };
+		004F316A6C497103D71C0FAA61815D6E /* Image.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D7B50EB7BB525F119FD3BE2C00EA40 /* Image.swift */; };
+		00AA8AA85D38C8BC22C6B04CE111681F /* ImageProgressive.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F2BAEEEA842A3E0C19834E10FAE6C77 /* ImageProgressive.swift */; };
+		026CA6C5F5B285BAFB80D2B926214FC6 /* GIFAnimatedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4234B9314B1D4F1F816933180EC05C5 /* GIFAnimatedImage.swift */; };
+		05A41F8ED563B26028AE31A442C21616 /* SessionDataTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DBE301AB15B8C5589C30479355BB50D /* SessionDataTask.swift */; };
+		0740C4096C50FA1907EF6DEE7913F388 /* ImagePrefetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E8E201C78A572B21CBB8977AEE4DD8E /* ImagePrefetcher.swift */; };
+		0C23EA3E819BEE11A5EF249D8894DCE1 /* CallbackQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E21B7C46965843F7A5A9D6F94959DC9 /* CallbackQueue.swift */; };
+		0DA7409F1A5E7100524A95396F2CFAE9 /* Filter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDE75CBAC50B1B01FD990DEAF28D3ABB /* Filter.swift */; };
+		0DDA939C07AD0A8EC24EF8CF6F5D8AB1 /* String+SHA256.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10512D0106CB95099CAEDD9EAC570795 /* String+SHA256.swift */; };
+		0E0E427C93C014B50D46CC4DCE07E400 /* HotKey-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 97A4E1047B7BFA45236FA7BD0A8CDFA5 /* HotKey-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		0E74C14861B854BFD2EC91FCB62858B1 /* KingfisherManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00B73BC4D03DFC6E55AD1976F676F9AE /* KingfisherManager.swift */; };
+		10809F03DCCE2DB97FD1E6AA78886646 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90D0482C5010720C33F78A40A1C5CCFA /* AppKit.framework */; };
+		10C3C48065E33F0B885CFBF639CEC4E0 /* RequestModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = B648C8BD25B44C93493E4E658B5A59D7 /* RequestModifier.swift */; };
+		13D8D95D862B04E7291BBDE86AB74710 /* ImageFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = B56A46C88630DC878D4C52250D272113 /* ImageFormat.swift */; };
+		143DBA9D7742B8FC08D8C457EBEE1E88 /* KFImageProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79F83ABDDA297E1F8E3F849EBF07E7C4 /* KFImageProtocol.swift */; };
+		1572DDEFF4072FCB908E5DFBAFE897BA /* RetryStrategy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16AE5A7B4EBB1D8FB2274B37A6E35D9E /* RetryStrategy.swift */; };
+		15BEBE83D1713F34D208F45F543480AE /* HotKeysController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D8A6298080A23221409D679AC9086EB /* HotKeysController.swift */; };
+		1744D96D4710C7187A2749C6894C9F5B /* ImageProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE336DA183D1A405391AA9C0088FC42A /* ImageProcessor.swift */; };
+		194403F2988D0BF31A86BD2B20B938E7 /* ImageView+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8CF5D25A52E1AFF544368B98320838E /* ImageView+Kingfisher.swift */; };
+		194FBF6B8152BC102BD55E9908996778 /* FormatIndicatedCacheSerializer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90E661759AB5A6874774E7F5D7F98D7B /* FormatIndicatedCacheSerializer.swift */; };
+		1A17C411AC29D4A891D901F73CA2B660 /* CPListItem+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 614BEB7C5713B9FEDC1286515011E689 /* CPListItem+Kingfisher.swift */; };
+		1A38C9F68AC5E43991A432F6FAEE940B /* Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9A30CB363F1A221549BCB436649859A /* Kingfisher.swift */; };
+		1C156563F7E93DAF63793F5BE12A3D7E /* KFImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F9EF4121E08052E250E02521C96BEB9 /* KFImageRenderer.swift */; };
+		1D9288B51A30A289E04B20FC910A5829 /* HotKey-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = D07E560823E616D85A7EBA4389FBBB49 /* HotKey-dummy.m */; };
+		24B3686B59C2D62BA8F628DFE7499DA9 /* URIQueryParameter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E3D55EE811CC051683835A197EC3E5 /* URIQueryParameter.swift */; };
+		24C76A5112A174FF1F2807EB5713B1D8 /* ImageContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B3E55521EB40E852F201CE37BD77230 /* ImageContext.swift */; };
+		269FDA9A8D0D79BA26A3E446DED22950 /* ImageDrawing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 390FE9871CE06938C4DCC7E348ED4F56 /* ImageDrawing.swift */; };
+		27CCDBBBFD0668C06B8D82349EA19F35 /* KFImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D3703854BA843349F826D4B1A632340 /* KFImage.swift */; };
+		2CC39F091A43A215B70AE098DF21FFAF /* KingfisherOptionsInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A45AC659C6093ED01865066B14414A3 /* KingfisherOptionsInfo.swift */; };
+		2FAE1CA777E59E8F380390E07AE00F6C /* KeyCombo+System.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22A4B53CCE99ECD32D108279E061B50F /* KeyCombo+System.swift */; };
+		3071F5F82DE755ECFA79B32C35FBDA18 /* PHPickerResultImageDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C3167BB13B822A920FE34E951B5183B /* PHPickerResultImageDataProvider.swift */; };
+		30C6C53BCD85BA0F1F89CAA6C7081645 /* SchemaChanger.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52CC3FD5E76D75C98F4DB8D48996F2A /* SchemaChanger.swift */; };
+		32074EDAF8BF3B9E5CCA5417F9AD5118 /* AggregateFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 948D3FE56477D8E0F18E3940432E45E6 /* AggregateFunctions.swift */; };
+		386DD088FB959BD87617F36E7427B4C5 /* RedirectHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B53873140095B899227C91C410A8428 /* RedirectHandler.swift */; };
+		3C4BB586ECE7CF8AAC3E4DAE59CD46A2 /* KFImageOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0547B11B96F3F77BB83996693F13EC33 /* KFImageOptions.swift */; };
+		3DBEFD6440D9347EE247B8F538644E30 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 42AE55BB0A47086D0C5A75324A4DA630 /* PrivacyInfo.xcprivacy */; };
+		3E4E111A3C368DC24201AFA823BF28F6 /* Result.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B08B9C02D37BB318CC36DF26A76223B /* Result.swift */; };
+		40C4B549DF7A9A1347FD3E18C173F5B9 /* DiskStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 708E4F16E1180CCA008CECECC572662D /* DiskStorage.swift */; };
+		40D2AE91CCD5A091B30F77DF0E670BAA /* RTree.swift in Sources */ = {isa = PBXBuildFile; fileRef = 904DC033FF5D5BB486AE2B253B212D70 /* RTree.swift */; };
+		424C96A61E84A2F927D666B27E463BA8 /* Foundation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2E826703CAD65EE631E617079BCC768 /* Foundation.swift */; };
+		42DED703FEA8ECD8E652B61F6C4C4DDA /* LivePhotoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D92FA4B186FF10DE9F15B9A639BB894 /* LivePhotoSource.swift */; };
+		45BA4599153D7335BFFA7173C96117D6 /* FTS4.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD502AF371BECD96CAD845BFC4A655F6 /* FTS4.swift */; };
+		466FBEF8990E0B945105C4E210A4A872 /* Query.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A402DC238C54393AF7F57CCCCA43754 /* Query.swift */; };
+		47597F7696C79365F736044AF1F10E84 /* SQLiteVersion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D92D48B66380AD959632F98FE94EB39 /* SQLiteVersion.swift */; };
+		4AD959FCDAE41904D089D96417A6A905 /* ExtensionHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24A777FECDA02D70CAC21F584D5BA6E5 /* ExtensionHelpers.swift */; };
+		4CFC69FF8CDBA997CE0A646EFA1CA257 /* ImageCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C8B10EACEFFCFA7330EE6E687D4244F /* ImageCache.swift */; };
+		4E2CC981629BB3E7B418D60CF6C8C1DF /* ImageDownloader+LivePhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 748CCFD5F0BDD2AE152028479EF35285 /* ImageDownloader+LivePhoto.swift */; };
+		5006AA7B1B5F87CA179C28835F5C2637 /* Delegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 623A4FE26C659B40FC55F63F51B5681A /* Delegate.swift */; };
+		53DC509E46BE0055ABDBE216182373DC /* NSButton+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B589DC666E6B0259FECC0A68EF3020B /* NSButton+Kingfisher.swift */; };
+		54773885100D0D01911116E524BC3CA5 /* ImageTransition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0515E246C83DC5D442AD56D176B10CAB /* ImageTransition.swift */; };
+		54CD3300A713273C427EE86C557678AA /* KeyCombo.swift in Sources */ = {isa = PBXBuildFile; fileRef = A82CDE5032DE4963B9AA0D2A190FA3F0 /* KeyCombo.swift */; };
+		575D0F01E859AB5EA00FF0357ED5DC77 /* Runtime.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84C3A18F49BFA27A0712CC63AB9A670B /* Runtime.swift */; };
+		597B9A695093CED7D70A628060A35E47 /* KF.swift in Sources */ = {isa = PBXBuildFile; fileRef = D35028C46A184D53B907342014FD3CD5 /* KF.swift */; };
+		5C07291C3B417A4EB860B9F73BAA9B1D /* Carbon.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 731256D20092FB9068F7D64A1E92F906 /* Carbon.framework */; };
+		5D322D23D20E26B57B9F2150B2C3D1B5 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90E2515A57E34237933AE1F8BC41EEF9 /* Cocoa.framework */; };
+		5DBF7F0CA42D3FF7803F7022DF6D2761 /* SizeExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB5437278388930D9A2D0407E4AF8830 /* SizeExtensions.swift */; };
+		5DE7A092A4A20781E3D48DA29DDE3284 /* SchemaReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFEF371E427EF41D15D7B232CC0E4476 /* SchemaReader.swift */; };
+		5F35C87B4AFCB542B14A037DD1A22573 /* ImageDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D7E2597258F271CB0F8B8592222ACD /* ImageDataProvider.swift */; };
+		60642BF4A51AFE422D714494889E2481 /* ImageModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACB3DD7D696215725BDA3131064B74B6 /* ImageModifier.swift */; };
+		60F267B187487E652AAC73B190979A9F /* Indicator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11C21646B64FA3A494C8AD2861C428F9 /* Indicator.swift */; };
+		63178AA92D48458084626F1C3D9F2716 /* Resource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77711E434CFEB0F561D9B66E052BB079 /* Resource.swift */; };
+		64150A6E0B98B3933743BDBC20FBF442 /* KFAnimatedImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C22BDA5BDA51E7C83ACF2799145C232 /* KFAnimatedImage.swift */; };
+		655C7DCE3F98C90234D4A5C51B4427C0 /* NetworkMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A514F58E3957B2F6E34BC885C4ED9511 /* NetworkMetrics.swift */; };
+		664F861537AB9D9A1179E2437DE23D24 /* WindowFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E068EACECEB8CDCB2F84FD1B92F6382E /* WindowFunctions.swift */; };
+		6A70BDDFE4DD303C7E06918CA026F9FB /* CustomFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01488B819FD56329C8EA3AEE1FABC422 /* CustomFunctions.swift */; };
+		6B23B27A025E12BD2178FEAE0299AECC /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED65D003A6276B78FF3B8C105F6A061E /* NetworkMonitor.swift */; };
+		6D66ECCFBAA08D57F79D3314E73B637A /* Documentation.docc in Sources */ = {isa = PBXBuildFile; fileRef = F40E0BBB0E302423CB2EDBCBD619447E /* Documentation.docc */; };
+		6F7E4E6093347D42667B8A507AD05135 /* Pods-PasteBoardEasyCopy-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = FB9E8C20A701889BD3FA474520B0CA91 /* Pods-PasteBoardEasyCopy-dummy.m */; };
+		7023C9A33476322F0E57430E1F6BB3A4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90E2515A57E34237933AE1F8BC41EEF9 /* Cocoa.framework */; };
+		778BECE1C8FE0D83539B411E55D4FA7B /* Blob.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07743AF7470F9AFF19AA0AD19D2A7055 /* Blob.swift */; };
+		79D4A433252F47493F2232BC533D6548 /* Accelerate.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7227CBD4BD0E87946E356F32C9641A0F /* Accelerate.framework */; };
+		7A21919C534FA1E2DD2BC2252B698FBE /* FTS5.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F7387A61C5301E4F28638B113D8DFCA /* FTS5.swift */; };
+		7AF3C2BA4954A2C7BF0040976F44F82A /* Errors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 681085CB52E71D06AE1ADB8ECD44394B /* Errors.swift */; };
+		8099DCF9D94ADDA584F28FABC88F0434 /* SQLite.h in Headers */ = {isa = PBXBuildFile; fileRef = 3B9207ED9B0983FF8698B0B22629CD96 /* SQLite.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		86CC7F3ED28ACF6F8CD68A671E6FC64E /* Statement.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1299D9E4E4BFC16A8C4EA8FB3FF29320 /* Statement.swift */; };
+		87F77D151C965038064EB57F24A39E24 /* SQLite.swift-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = B9A0A80C265943CEB130C71118CF6BEE /* SQLite.swift-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		885775A79226B1CE8587C6ACDEB5921F /* Query+with.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD37A40A3A013B790AB9C01637C89D74 /* Query+with.swift */; };
+		89D502308B3DE023322A87CE580B9C00 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 59ED821364E97892E472B0D5689E20D9 /* CFNetwork.framework */; };
+		8B4D618CFF2065B0DC53CF27795D86C0 /* Key.swift in Sources */ = {isa = PBXBuildFile; fileRef = B43A3BB5EA634EA196880B749989F0A8 /* Key.swift */; };
+		8DD828CE5D1F86AE96E6D22CF93475D3 /* Placeholder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F761E49637FD7CE3FE4EE1E415BDF9 /* Placeholder.swift */; };
+		8ED665501D9601A4E2482C25D6DDA215 /* Coding.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2F309A8BAE86AD93ECE8AE4F628A833 /* Coding.swift */; };
+		8EFC8F0984D2EC1915A097441B25AB2C /* MemoryStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FA6EF0A0470904CDC5437494023F0C0 /* MemoryStorage.swift */; };
+		8F51AAB461FBECB9B63948E0BDF61B60 /* CoreFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43AF85C637E996992B52604D21E32747 /* CoreFunctions.swift */; };
+		92DBDE8CE9615E86D4E0E7280F9DC6FD /* Setter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C14A1F7CBDE9301573DFB26F6E68E50 /* Setter.swift */; };
+		932D0C7CF0279BB9207D2036031B4CFB /* AnimatedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 517C520E36D03B3491F10ED91B7FD15C /* AnimatedImageView.swift */; };
+		95307909893420DADEE5BBB60A2F16B1 /* SessionDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0353A53863D6E73673574D76F35F1AEE /* SessionDelegate.swift */; };
+		9A9AB27D2D0E6EAC16DD3B48EEF12491 /* SQLite.swift-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 9026F437B0CCAC992B4E5E1BDF89DEEE /* SQLite.swift-dummy.m */; };
+		9FB096B03F8B3DE217AF4324943B8E2E /* Connection.swift in Sources */ = {isa = PBXBuildFile; fileRef = F98B0D683089CB9BDFB117F55952FD10 /* Connection.swift */; };
+		A0C9965985479E34C8D50E16C75112B1 /* Storage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACB401A24DA50401AC21E92B8932ADF /* Storage.swift */; };
+		A359A9590270EBD5239B74810513B06E /* KingfisherError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEB0635A3B9A3DB6CBFDF90D1CC478FB /* KingfisherError.swift */; };
+		A648E271D61BA6AB9981270FCD5EDE57 /* ImageBinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D8CDE26008A09F8D8E03186CEC0ABB /* ImageBinder.swift */; };
+		A70B19910DD8725A1E851B4DE60E01A5 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90E2515A57E34237933AE1F8BC41EEF9 /* Cocoa.framework */; };
+		AB91D16FD35D00766876027107638010 /* Source.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC6D5D9B3910AB6ACD1F1E867ECDCE5 /* Source.swift */; };
+		B0EE9386D8570FA7E3E6AF0E2F01B864 /* Connection+Attach.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EFC45B82A6DC532ADC795C193C8DEBD /* Connection+Attach.swift */; };
+		B179A069F9A7051F807B0FA5912F1302 /* HasImageComponent+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10166E8ACC3A20BCB41E23E07C49A265 /* HasImageComponent+Kingfisher.swift */; };
+		B1C6F62562C541B3C72B8847C2517EB0 /* AuthenticationChallengeResponsable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 591211F63609CA89B0B0E8415816B7FD /* AuthenticationChallengeResponsable.swift */; };
+		B2600935EE840E67C3D0BB822BD52A45 /* Expression.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD1E112FD847B24EEB0AF8972E7C424D /* Expression.swift */; };
+		B62A66F12CBE9042A8F895032ACD8B8E /* Pods-PasteBoardEasyCopy-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B4AB4AA82536CFA5165DC414B12F45D /* Pods-PasteBoardEasyCopy-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		BA99501B8BC9DB44D6BC4489A42D2733 /* Kingfisher-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 9C7D533D1F023CB07F358FB494A78496 /* Kingfisher-dummy.m */; };
+		BD0544915ED0E34F09D366D70C49263B /* SQLiteFeature.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CA7AC8CD1E933A85832CD4B75E787AC /* SQLiteFeature.swift */; };
+		BDA50E25F57D25C56512B2B679B619FB /* DateAndTimeFunctions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AA227339AE4B979A7014E30B75B3ADF /* DateAndTimeFunctions.swift */; };
+		BE0C24E9E71860974EB7B311719BCE8F /* Connection+Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41F57606260CAC5733102E56C5811FBF /* Connection+Schema.swift */; };
+		C02C68AD7011EACF0393A65184EBC632 /* AVAssetImageDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AFA552215774CABABB89CEEC10A161E /* AVAssetImageDataProvider.swift */; };
+		C2ACE0F8E46F7CC7BA5C81067E47C509 /* CacheSerializer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F2A89CB3E2FD27EDEDAA1A354A707EC /* CacheSerializer.swift */; };
+		C3A993FC3FEF6B40D5AC1C4222DC4B36 /* KFOptionsSetter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324F5F2D8DD6647FE4CDCC4D3614E786 /* KFOptionsSetter.swift */; };
+		C3EA047ED46C6291B9BF7C2B9F0FFCB8 /* Result.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5131A928DF94CF1B8F90093970CB6FEC /* Result.swift */; };
+		C578B54A8AB2D5B27FB283C05166D6E7 /* Operators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 870CBF8ADDDBBB509BAD47EAD9EAE60D /* Operators.swift */; };
+		CAC4F2A440B233CFD4CD58B47A4A094F /* NSTextAttachment+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03862FD8DAD15D410306C0FDE9201571 /* NSTextAttachment+Kingfisher.swift */; };
+		CEAE36294986EF2140CD5EA3FC8CA4BB /* Box.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7641A175D0D65AB1A195DDC8C85E6C1A /* Box.swift */; };
+		CF478800ADF166A713D880EC6399B254 /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8831FA46F1BA78BF127EB12298D94611 /* HotKey.swift */; };
+		CF4DDFB2A0D1F070234FFD8FC37C381D /* Connection+Pragmas.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2DBFD573BE2A53D1AE7D3231BB546F1 /* Connection+Pragmas.swift */; };
+		D1027BA38CFA4B2C03B2879BD63EEBFA /* GraphicsContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36298B3F23DB7185B0B5AED682F13F23 /* GraphicsContext.swift */; };
+		DE4B3EE6DEA8515F58815201F9986FC8 /* ImageDownloaderDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C2B21E903F28B18880B021AD1B1D59 /* ImageDownloaderDelegate.swift */; };
+		DF34780B93644149EBBA66C1B2849DB7 /* KingfisherManager+LivePhoto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 719F5B2A072A121E6BDEEE8B32728639 /* KingfisherManager+LivePhoto.swift */; };
+		DFA21E9AD02D98561B0BBDBAA685365F /* Kingfisher-Kingfisher in Resources */ = {isa = PBXBuildFile; fileRef = C298ABB78D9B05529B89D8322DB2E7B0 /* Kingfisher-Kingfisher */; };
+		E00EF0A2300282134B33E31624F68550 /* UIButton+Kingfisher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F4AF969BA1150DDD35A59CA621A3722 /* UIButton+Kingfisher.swift */; };
+		E0956F88C20F1C7F57D6ED03E5730F5E /* Schema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06538D25DD3C92CBE558E0CB85EABD20 /* Schema.swift */; };
+		E0AFEF334338A540D514F5ABA35F1F08 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = E551F8CEC3B8064ABE9E67F2D3C94F6F /* PrivacyInfo.xcprivacy */; };
+		E3D3F9419DA7E3770381DF58BD68AF63 /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF50E18CB87D11811FA115535FF0106D /* Backup.swift */; };
+		E8CB5306E5333F36BE9CBE8E4AFEE577 /* Collation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9280508351B1B0DC74252004C84E4892 /* Collation.swift */; };
+		E8D98194184B1515D85FA7721FB63E4E /* DisplayLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70DB2019B10933F9ED8894861AC7C124 /* DisplayLink.swift */; };
+		E90DBF40AAD3C65189A0ED3173D7E48F /* ImageDownloader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C78FA31931B4FA06B604540B940F285 /* ImageDownloader.swift */; };
+		EA88886C1DECBFDAA29A8882CB8775DD /* Helpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C4F3C3FC4BFF6FDF5AAE7E94EE8EB2 /* Helpers.swift */; };
+		EFACF6F22AB6917BAA805ED1FBF9C315 /* SchemaDefinitions.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7142050ED582D02370849D81E25B7C5 /* SchemaDefinitions.swift */; };
+		F1E93EAD4217A07C926CB37FAD1B6FC1 /* Value.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEE781E2318F362056EE4DB04724C5C /* Value.swift */; };
+		F48DD1F8453D1AD9AE4EDF8A424CF302 /* Kingfisher-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = ADF7C8A9080BD7A6FFE0EA8EF951C187 /* Kingfisher-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F88FD1402F921A0BE5B90CB3ACDCEA7C /* SQLite.swift-SQLite.swift in Resources */ = {isa = PBXBuildFile; fileRef = C633027AEEA2B8BAA3C716FC19B9693A /* SQLite.swift-SQLite.swift */; };
+		F8DFE7B9209EBF7D18CD96FDD7C127C1 /* NSEventModifierFlags+HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F0762EEFF12651A400E260ECC177978 /* NSEventModifierFlags+HotKey.swift */; };
+		FA75C4CF765575C1E7C4E6D42F29AFBF /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90E2515A57E34237933AE1F8BC41EEF9 /* Cocoa.framework */; };
+		FCF4F93F71444D8F3DC3808324436B7B /* Connection+Aggregation.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6B804E01BF1ED4F291E4405B136A8EA /* Connection+Aggregation.swift */; };
+		FE7179B8736EA39B7D6EB41F15413199 /* ImageDataProcessor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C6EC964E49469947F922B8B09189B5 /* ImageDataProcessor.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1D592B52E99831CEA3BAF7DA6B704A02 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E8022D22FAA6690B5E1C379C1BCE1491;
+			remoteInfo = Kingfisher;
+		};
+		3F3C3BE0A5191383BC868D47AB3776D9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3F2C1776D90B62B156DB52C41A5C419C;
+			remoteInfo = SQLite.swift;
+		};
+		63DCC7C3EAE29EA8FF6173916F11BA2F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 40EE5F354ED49DAD143357ABC3ED9AAE;
+			remoteInfo = "SQLite.swift-SQLite.swift";
+		};
+		9087628B7326A4430271F98D70D37972 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9828BBC09E9FB1238624113D7456E59E;
+			remoteInfo = "Kingfisher-Kingfisher";
+		};
+		95C77B406A549C9081B9272878F3336A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DB4D977E4336D9F2E9E510A33CD1DB6D;
+			remoteInfo = HotKey;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		00B73BC4D03DFC6E55AD1976F676F9AE /* KingfisherManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KingfisherManager.swift; path = Sources/General/KingfisherManager.swift; sourceTree = "<group>"; };
+		01488B819FD56329C8EA3AEE1FABC422 /* CustomFunctions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CustomFunctions.swift; path = Sources/SQLite/Typed/CustomFunctions.swift; sourceTree = "<group>"; };
+		0353A53863D6E73673574D76F35F1AEE /* SessionDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SessionDelegate.swift; path = Sources/Networking/SessionDelegate.swift; sourceTree = "<group>"; };
+		03862FD8DAD15D410306C0FDE9201571 /* NSTextAttachment+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "NSTextAttachment+Kingfisher.swift"; path = "Sources/Extensions/NSTextAttachment+Kingfisher.swift"; sourceTree = "<group>"; };
+		0515E246C83DC5D442AD56D176B10CAB /* ImageTransition.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageTransition.swift; path = Sources/Image/ImageTransition.swift; sourceTree = "<group>"; };
+		0547B11B96F3F77BB83996693F13EC33 /* KFImageOptions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KFImageOptions.swift; path = Sources/SwiftUI/KFImageOptions.swift; sourceTree = "<group>"; };
+		06538D25DD3C92CBE558E0CB85EABD20 /* Schema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Schema.swift; path = Sources/SQLite/Typed/Schema.swift; sourceTree = "<group>"; };
+		07743AF7470F9AFF19AA0AD19D2A7055 /* Blob.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Blob.swift; path = Sources/SQLite/Core/Blob.swift; sourceTree = "<group>"; };
+		0DBE301AB15B8C5589C30479355BB50D /* SessionDataTask.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SessionDataTask.swift; path = Sources/Networking/SessionDataTask.swift; sourceTree = "<group>"; };
+		0F7387A61C5301E4F28638B113D8DFCA /* FTS5.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FTS5.swift; path = Sources/SQLite/Extensions/FTS5.swift; sourceTree = "<group>"; };
+		0F9EF4121E08052E250E02521C96BEB9 /* KFImageRenderer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KFImageRenderer.swift; path = Sources/SwiftUI/KFImageRenderer.swift; sourceTree = "<group>"; };
+		10166E8ACC3A20BCB41E23E07C49A265 /* HasImageComponent+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "HasImageComponent+Kingfisher.swift"; path = "Sources/Extensions/HasImageComponent+Kingfisher.swift"; sourceTree = "<group>"; };
+		10512D0106CB95099CAEDD9EAC570795 /* String+SHA256.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "String+SHA256.swift"; path = "Sources/Utility/String+SHA256.swift"; sourceTree = "<group>"; };
+		11C21646B64FA3A494C8AD2861C428F9 /* Indicator.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Indicator.swift; path = Sources/Views/Indicator.swift; sourceTree = "<group>"; };
+		1299D9E4E4BFC16A8C4EA8FB3FF29320 /* Statement.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Statement.swift; path = Sources/SQLite/Core/Statement.swift; sourceTree = "<group>"; };
+		15C6EC964E49469947F922B8B09189B5 /* ImageDataProcessor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageDataProcessor.swift; path = Sources/Networking/ImageDataProcessor.swift; sourceTree = "<group>"; };
+		16AE5A7B4EBB1D8FB2274B37A6E35D9E /* RetryStrategy.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RetryStrategy.swift; path = Sources/Networking/RetryStrategy.swift; sourceTree = "<group>"; };
+		18E3D55EE811CC051683835A197EC3E5 /* URIQueryParameter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = URIQueryParameter.swift; path = Sources/SQLite/Core/URIQueryParameter.swift; sourceTree = "<group>"; };
+		1AA227339AE4B979A7014E30B75B3ADF /* DateAndTimeFunctions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DateAndTimeFunctions.swift; path = Sources/SQLite/Typed/DateAndTimeFunctions.swift; sourceTree = "<group>"; };
+		1B4AB4AA82536CFA5165DC414B12F45D /* Pods-PasteBoardEasyCopy-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-PasteBoardEasyCopy-umbrella.h"; sourceTree = "<group>"; };
+		1B53873140095B899227C91C410A8428 /* RedirectHandler.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RedirectHandler.swift; path = Sources/Networking/RedirectHandler.swift; sourceTree = "<group>"; };
+		1B589DC666E6B0259FECC0A68EF3020B /* NSButton+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "NSButton+Kingfisher.swift"; path = "Sources/Extensions/NSButton+Kingfisher.swift"; sourceTree = "<group>"; };
+		1EFC45B82A6DC532ADC795C193C8DEBD /* Connection+Attach.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Connection+Attach.swift"; path = "Sources/SQLite/Core/Connection+Attach.swift"; sourceTree = "<group>"; };
+		22A4B53CCE99ECD32D108279E061B50F /* KeyCombo+System.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "KeyCombo+System.swift"; path = "Sources/HotKey/KeyCombo+System.swift"; sourceTree = "<group>"; };
+		24A777FECDA02D70CAC21F584D5BA6E5 /* ExtensionHelpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExtensionHelpers.swift; path = Sources/Utility/ExtensionHelpers.swift; sourceTree = "<group>"; };
+		28369D5B9230EDD6553B78DB76F06847 /* Pods-PasteBoardEasyCopy-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-PasteBoardEasyCopy-acknowledgements.markdown"; sourceTree = "<group>"; };
+		2ACB401A24DA50401AC21E92B8932ADF /* Storage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Storage.swift; path = Sources/Cache/Storage.swift; sourceTree = "<group>"; };
+		2AFA552215774CABABB89CEEC10A161E /* AVAssetImageDataProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AVAssetImageDataProvider.swift; path = Sources/General/ImageSource/AVAssetImageDataProvider.swift; sourceTree = "<group>"; };
+		2C14A1F7CBDE9301573DFB26F6E68E50 /* Setter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Setter.swift; path = Sources/SQLite/Typed/Setter.swift; sourceTree = "<group>"; };
+		2C78FA31931B4FA06B604540B940F285 /* ImageDownloader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageDownloader.swift; path = Sources/Networking/ImageDownloader.swift; sourceTree = "<group>"; };
+		2D3703854BA843349F826D4B1A632340 /* KFImage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KFImage.swift; path = Sources/SwiftUI/KFImage.swift; sourceTree = "<group>"; };
+		2FA6EF0A0470904CDC5437494023F0C0 /* MemoryStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MemoryStorage.swift; path = Sources/Cache/MemoryStorage.swift; sourceTree = "<group>"; };
+		324F5F2D8DD6647FE4CDCC4D3614E786 /* KFOptionsSetter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KFOptionsSetter.swift; path = Sources/General/KFOptionsSetter.swift; sourceTree = "<group>"; };
+		36298B3F23DB7185B0B5AED682F13F23 /* GraphicsContext.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GraphicsContext.swift; path = Sources/Image/GraphicsContext.swift; sourceTree = "<group>"; };
+		390FE9871CE06938C4DCC7E348ED4F56 /* ImageDrawing.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageDrawing.swift; path = Sources/Image/ImageDrawing.swift; sourceTree = "<group>"; };
+		3B9207ED9B0983FF8698B0B22629CD96 /* SQLite.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; name = SQLite.h; path = Sources/SQLite/SQLite.h; sourceTree = "<group>"; };
+		3C8B10EACEFFCFA7330EE6E687D4244F /* ImageCache.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageCache.swift; path = Sources/Cache/ImageCache.swift; sourceTree = "<group>"; };
+		3D02330BFF818924DC513674EDB0DFA9 /* HotKey.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = HotKey.debug.xcconfig; sourceTree = "<group>"; };
+		3D8A6298080A23221409D679AC9086EB /* HotKeysController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HotKeysController.swift; path = Sources/HotKey/HotKeysController.swift; sourceTree = "<group>"; };
+		3E8E201C78A572B21CBB8977AEE4DD8E /* ImagePrefetcher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImagePrefetcher.swift; path = Sources/Networking/ImagePrefetcher.swift; sourceTree = "<group>"; };
+		3F2A89CB3E2FD27EDEDAA1A354A707EC /* CacheSerializer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CacheSerializer.swift; path = Sources/Cache/CacheSerializer.swift; sourceTree = "<group>"; };
+		3F3557AE658C67BCD058E9F5EE386F4B /* HotKey.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = HotKey.release.xcconfig; sourceTree = "<group>"; };
+		41F57606260CAC5733102E56C5811FBF /* Connection+Schema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Connection+Schema.swift"; path = "Sources/SQLite/Schema/Connection+Schema.swift"; sourceTree = "<group>"; };
+		42AE55BB0A47086D0C5A75324A4DA630 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Sources/SQLite/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		43AF85C637E996992B52604D21E32747 /* CoreFunctions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CoreFunctions.swift; path = Sources/SQLite/Typed/CoreFunctions.swift; sourceTree = "<group>"; };
+		48F761E49637FD7CE3FE4EE1E415BDF9 /* Placeholder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Placeholder.swift; path = Sources/Image/Placeholder.swift; sourceTree = "<group>"; };
+		4C3167BB13B822A920FE34E951B5183B /* PHPickerResultImageDataProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PHPickerResultImageDataProvider.swift; path = Sources/General/ImageSource/PHPickerResultImageDataProvider.swift; sourceTree = "<group>"; };
+		4E448C95517F3B3E7CADAED47EE6E283 /* Kingfisher.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Kingfisher.release.xcconfig; sourceTree = "<group>"; };
+		5131A928DF94CF1B8F90093970CB6FEC /* Result.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Result.swift; path = Sources/SQLite/Core/Result.swift; sourceTree = "<group>"; };
+		517C520E36D03B3491F10ED91B7FD15C /* AnimatedImageView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnimatedImageView.swift; path = Sources/Views/AnimatedImageView.swift; sourceTree = "<group>"; };
+		51C4F3C3FC4BFF6FDF5AAE7E94EE8EB2 /* Helpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Helpers.swift; path = Sources/SQLite/Helpers.swift; sourceTree = "<group>"; };
+		523702CB965C2722D75A81216C9F2E80 /* Kingfisher-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Kingfisher-prefix.pch"; sourceTree = "<group>"; };
+		591211F63609CA89B0B0E8415816B7FD /* AuthenticationChallengeResponsable.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AuthenticationChallengeResponsable.swift; path = Sources/Networking/AuthenticationChallengeResponsable.swift; sourceTree = "<group>"; };
+		59ED821364E97892E472B0D5689E20D9 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/CFNetwork.framework; sourceTree = DEVELOPER_DIR; };
+		5B3E55521EB40E852F201CE37BD77230 /* ImageContext.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageContext.swift; path = Sources/SwiftUI/ImageContext.swift; sourceTree = "<group>"; };
+		5D92D48B66380AD959632F98FE94EB39 /* SQLiteVersion.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SQLiteVersion.swift; path = Sources/SQLite/Core/SQLiteVersion.swift; sourceTree = "<group>"; };
+		5F2BAEEEA842A3E0C19834E10FAE6C77 /* ImageProgressive.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageProgressive.swift; path = Sources/Image/ImageProgressive.swift; sourceTree = "<group>"; };
+		6053B31ABAAD411CA5A186FA7D237722 /* SQLite.swift.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = SQLite.swift.modulemap; sourceTree = "<group>"; };
+		614BEB7C5713B9FEDC1286515011E689 /* CPListItem+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "CPListItem+Kingfisher.swift"; path = "Sources/Extensions/CPListItem+Kingfisher.swift"; sourceTree = "<group>"; };
+		623A4FE26C659B40FC55F63F51B5681A /* Delegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Delegate.swift; path = Sources/Utility/Delegate.swift; sourceTree = "<group>"; };
+		681085CB52E71D06AE1ADB8ECD44394B /* Errors.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Errors.swift; path = Sources/SQLite/Core/Errors.swift; sourceTree = "<group>"; };
+		6CA7AC8CD1E933A85832CD4B75E787AC /* SQLiteFeature.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SQLiteFeature.swift; path = Sources/SQLite/Core/SQLiteFeature.swift; sourceTree = "<group>"; };
+		6D92FA4B186FF10DE9F15B9A639BB894 /* LivePhotoSource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LivePhotoSource.swift; path = Sources/General/ImageSource/LivePhotoSource.swift; sourceTree = "<group>"; };
+		6E21B7C46965843F7A5A9D6F94959DC9 /* CallbackQueue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CallbackQueue.swift; path = Sources/Utility/CallbackQueue.swift; sourceTree = "<group>"; };
+		7040ED24C6314878B82F7D130B157E43 /* Pods-PasteBoardEasyCopy */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-PasteBoardEasyCopy"; path = Pods_PasteBoardEasyCopy.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		708E4F16E1180CCA008CECECC572662D /* DiskStorage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DiskStorage.swift; path = Sources/Cache/DiskStorage.swift; sourceTree = "<group>"; };
+		70DB2019B10933F9ED8894861AC7C124 /* DisplayLink.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DisplayLink.swift; path = Sources/Utility/DisplayLink.swift; sourceTree = "<group>"; };
+		719F5B2A072A121E6BDEEE8B32728639 /* KingfisherManager+LivePhoto.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "KingfisherManager+LivePhoto.swift"; path = "Sources/General/KingfisherManager+LivePhoto.swift"; sourceTree = "<group>"; };
+		7227CBD4BD0E87946E356F32C9641A0F /* Accelerate.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Accelerate.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Accelerate.framework; sourceTree = DEVELOPER_DIR; };
+		731256D20092FB9068F7D64A1E92F906 /* Carbon.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Carbon.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Carbon.framework; sourceTree = DEVELOPER_DIR; };
+		748CCFD5F0BDD2AE152028479EF35285 /* ImageDownloader+LivePhoto.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ImageDownloader+LivePhoto.swift"; path = "Sources/Networking/ImageDownloader+LivePhoto.swift"; sourceTree = "<group>"; };
+		7641A175D0D65AB1A195DDC8C85E6C1A /* Box.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Box.swift; path = Sources/Utility/Box.swift; sourceTree = "<group>"; };
+		7657FDADA68F02D08EBB9B7B0B776C3F /* Pods-PasteBoardEasyCopy-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PasteBoardEasyCopy-Info.plist"; sourceTree = "<group>"; };
+		77711E434CFEB0F561D9B66E052BB079 /* Resource.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Resource.swift; path = Sources/General/ImageSource/Resource.swift; sourceTree = "<group>"; };
+		79F83ABDDA297E1F8E3F849EBF07E7C4 /* KFImageProtocol.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KFImageProtocol.swift; path = Sources/SwiftUI/KFImageProtocol.swift; sourceTree = "<group>"; };
+		7B08B9C02D37BB318CC36DF26A76223B /* Result.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Result.swift; path = Sources/Utility/Result.swift; sourceTree = "<group>"; };
+		7C22BDA5BDA51E7C83ACF2799145C232 /* KFAnimatedImage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KFAnimatedImage.swift; path = Sources/SwiftUI/KFAnimatedImage.swift; sourceTree = "<group>"; };
+		7F0762EEFF12651A400E260ECC177978 /* NSEventModifierFlags+HotKey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "NSEventModifierFlags+HotKey.swift"; path = "Sources/HotKey/NSEventModifierFlags+HotKey.swift"; sourceTree = "<group>"; };
+		84C3A18F49BFA27A0712CC63AB9A670B /* Runtime.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Runtime.swift; path = Sources/Utility/Runtime.swift; sourceTree = "<group>"; };
+		84D7B50EB7BB525F119FD3BE2C00EA40 /* Image.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Image.swift; path = Sources/Image/Image.swift; sourceTree = "<group>"; };
+		84D7E2597258F271CB0F8B8592222ACD /* ImageDataProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageDataProvider.swift; path = Sources/General/ImageSource/ImageDataProvider.swift; sourceTree = "<group>"; };
+		870CBF8ADDDBBB509BAD47EAD9EAE60D /* Operators.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Operators.swift; path = Sources/SQLite/Typed/Operators.swift; sourceTree = "<group>"; };
+		8831FA46F1BA78BF127EB12298D94611 /* HotKey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = HotKey.swift; path = Sources/HotKey/HotKey.swift; sourceTree = "<group>"; };
+		8B4254635DC9DCF04997F82DD993B983 /* HotKey-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "HotKey-prefix.pch"; sourceTree = "<group>"; };
+		8BEE781E2318F362056EE4DB04724C5C /* Value.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Value.swift; path = Sources/SQLite/Core/Value.swift; sourceTree = "<group>"; };
+		9026F437B0CCAC992B4E5E1BDF89DEEE /* SQLite.swift-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "SQLite.swift-dummy.m"; sourceTree = "<group>"; };
+		904DC033FF5D5BB486AE2B253B212D70 /* RTree.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RTree.swift; path = Sources/SQLite/Extensions/RTree.swift; sourceTree = "<group>"; };
+		90D0482C5010720C33F78A40A1C5CCFA /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/AppKit.framework; sourceTree = DEVELOPER_DIR; };
+		90E2515A57E34237933AE1F8BC41EEF9 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		90E661759AB5A6874774E7F5D7F98D7B /* FormatIndicatedCacheSerializer.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FormatIndicatedCacheSerializer.swift; path = Sources/Cache/FormatIndicatedCacheSerializer.swift; sourceTree = "<group>"; };
+		9280508351B1B0DC74252004C84E4892 /* Collation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Collation.swift; path = Sources/SQLite/Typed/Collation.swift; sourceTree = "<group>"; };
+		948D3FE56477D8E0F18E3940432E45E6 /* AggregateFunctions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AggregateFunctions.swift; path = Sources/SQLite/Typed/AggregateFunctions.swift; sourceTree = "<group>"; };
+		95D8CDE26008A09F8D8E03186CEC0ABB /* ImageBinder.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageBinder.swift; path = Sources/SwiftUI/ImageBinder.swift; sourceTree = "<group>"; };
+		973E323D42BC31BF2F7DB7EE3ED60001 /* Kingfisher.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = Kingfisher.modulemap; sourceTree = "<group>"; };
+		97A4E1047B7BFA45236FA7BD0A8CDFA5 /* HotKey-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "HotKey-umbrella.h"; sourceTree = "<group>"; };
+		9A402DC238C54393AF7F57CCCCA43754 /* Query.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Query.swift; path = Sources/SQLite/Typed/Query.swift; sourceTree = "<group>"; };
+		9A45AC659C6093ED01865066B14414A3 /* KingfisherOptionsInfo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KingfisherOptionsInfo.swift; path = Sources/General/KingfisherOptionsInfo.swift; sourceTree = "<group>"; };
+		9C7D533D1F023CB07F358FB494A78496 /* Kingfisher-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Kingfisher-dummy.m"; sourceTree = "<group>"; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		9DEFA514C9D8EC9DDF241CB3242E0CE7 /* Pods-PasteBoardEasyCopy.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PasteBoardEasyCopy.debug.xcconfig"; sourceTree = "<group>"; };
+		9F4AF969BA1150DDD35A59CA621A3722 /* UIButton+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "UIButton+Kingfisher.swift"; path = "Sources/Extensions/UIButton+Kingfisher.swift"; sourceTree = "<group>"; };
+		A3C2B21E903F28B18880B021AD1B1D59 /* ImageDownloaderDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageDownloaderDelegate.swift; path = Sources/Networking/ImageDownloaderDelegate.swift; sourceTree = "<group>"; };
+		A514F58E3957B2F6E34BC885C4ED9511 /* NetworkMetrics.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NetworkMetrics.swift; path = Sources/Networking/NetworkMetrics.swift; sourceTree = "<group>"; };
+		A82CDE5032DE4963B9AA0D2A190FA3F0 /* KeyCombo.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KeyCombo.swift; path = Sources/HotKey/KeyCombo.swift; sourceTree = "<group>"; };
+		AB5437278388930D9A2D0407E4AF8830 /* SizeExtensions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SizeExtensions.swift; path = Sources/Utility/SizeExtensions.swift; sourceTree = "<group>"; };
+		AC9FC4DD151A3AA6E177A5213BB8548C /* Pods-PasteBoardEasyCopy.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-PasteBoardEasyCopy.modulemap"; sourceTree = "<group>"; };
+		ACB3DD7D696215725BDA3131064B74B6 /* ImageModifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageModifier.swift; path = Sources/Networking/ImageModifier.swift; sourceTree = "<group>"; };
+		ADF7C8A9080BD7A6FFE0EA8EF951C187 /* Kingfisher-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Kingfisher-umbrella.h"; sourceTree = "<group>"; };
+		AEC6D5D9B3910AB6ACD1F1E867ECDCE5 /* Source.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Source.swift; path = Sources/General/ImageSource/Source.swift; sourceTree = "<group>"; };
+		AEFB84671E38361BAED3CD9EEDFA05D7 /* PHLivePhotoView+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "PHLivePhotoView+Kingfisher.swift"; path = "Sources/Extensions/PHLivePhotoView+Kingfisher.swift"; sourceTree = "<group>"; };
+		B2DBFD573BE2A53D1AE7D3231BB546F1 /* Connection+Pragmas.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Connection+Pragmas.swift"; path = "Sources/SQLite/Core/Connection+Pragmas.swift"; sourceTree = "<group>"; };
+		B43A3BB5EA634EA196880B749989F0A8 /* Key.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Key.swift; path = Sources/HotKey/Key.swift; sourceTree = "<group>"; };
+		B56A46C88630DC878D4C52250D272113 /* ImageFormat.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageFormat.swift; path = Sources/Image/ImageFormat.swift; sourceTree = "<group>"; };
+		B648C8BD25B44C93493E4E658B5A59D7 /* RequestModifier.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = RequestModifier.swift; path = Sources/Networking/RequestModifier.swift; sourceTree = "<group>"; };
+		B8868848ACFE933FD1F17CE281175480 /* ResourceBundle-Kingfisher-Kingfisher-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ResourceBundle-Kingfisher-Kingfisher-Info.plist"; sourceTree = "<group>"; };
+		B9A0A80C265943CEB130C71118CF6BEE /* SQLite.swift-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SQLite.swift-umbrella.h"; sourceTree = "<group>"; };
+		B9A30CB363F1A221549BCB436649859A /* Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Kingfisher.swift; path = Sources/General/Kingfisher.swift; sourceTree = "<group>"; };
+		BD1E112FD847B24EEB0AF8972E7C424D /* Expression.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Expression.swift; path = Sources/SQLite/Typed/Expression.swift; sourceTree = "<group>"; };
+		BD37A40A3A013B790AB9C01637C89D74 /* Query+with.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Query+with.swift"; path = "Sources/SQLite/Typed/Query+with.swift"; sourceTree = "<group>"; };
+		BD502AF371BECD96CAD845BFC4A655F6 /* FTS4.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FTS4.swift; path = Sources/SQLite/Extensions/FTS4.swift; sourceTree = "<group>"; };
+		BDE75CBAC50B1B01FD990DEAF28D3ABB /* Filter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Filter.swift; path = Sources/Image/Filter.swift; sourceTree = "<group>"; };
+		BE336DA183D1A405391AA9C0088FC42A /* ImageProcessor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ImageProcessor.swift; path = Sources/Image/ImageProcessor.swift; sourceTree = "<group>"; };
+		BFEF371E427EF41D15D7B232CC0E4476 /* SchemaReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SchemaReader.swift; path = Sources/SQLite/Schema/SchemaReader.swift; sourceTree = "<group>"; };
+		C298ABB78D9B05529B89D8322DB2E7B0 /* Kingfisher-Kingfisher */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "Kingfisher-Kingfisher"; path = Kingfisher.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		C2F309A8BAE86AD93ECE8AE4F628A833 /* Coding.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Coding.swift; path = Sources/SQLite/Typed/Coding.swift; sourceTree = "<group>"; };
+		C3F44C782D64D7EB20B61CE3844EBFAD /* Kingfisher */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = Kingfisher; path = Kingfisher.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		C633027AEEA2B8BAA3C716FC19B9693A /* SQLite.swift-SQLite.swift */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; name = "SQLite.swift-SQLite.swift"; path = SQLite.swift.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
+		CC0A114BB804CF8F8C9420293F01837B /* Kingfisher-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Kingfisher-Info.plist"; sourceTree = "<group>"; };
+		D07E560823E616D85A7EBA4389FBBB49 /* HotKey-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "HotKey-dummy.m"; sourceTree = "<group>"; };
+		D35028C46A184D53B907342014FD3CD5 /* KF.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KF.swift; path = Sources/General/KF.swift; sourceTree = "<group>"; };
+		D9BAEDD03C1E479F4258409F96CA6E58 /* ResourceBundle-SQLite.swift-SQLite.swift-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "ResourceBundle-SQLite.swift-SQLite.swift-Info.plist"; sourceTree = "<group>"; };
+		DBCDD58ED469E26A522D334173286F6F /* SQLite.swift-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "SQLite.swift-prefix.pch"; sourceTree = "<group>"; };
+		DEB0635A3B9A3DB6CBFDF90D1CC478FB /* KingfisherError.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = KingfisherError.swift; path = Sources/General/KingfisherError.swift; sourceTree = "<group>"; };
+		E068EACECEB8CDCB2F84FD1B92F6382E /* WindowFunctions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = WindowFunctions.swift; path = Sources/SQLite/Typed/WindowFunctions.swift; sourceTree = "<group>"; };
+		E0F7CC3EFC57605344A831514BDD9799 /* Kingfisher.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Kingfisher.debug.xcconfig; sourceTree = "<group>"; };
+		E2E826703CAD65EE631E617079BCC768 /* Foundation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Foundation.swift; path = Sources/SQLite/Foundation.swift; sourceTree = "<group>"; };
+		E37A8855A095CB09AFA567A24D94E15C /* HotKey-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "HotKey-Info.plist"; sourceTree = "<group>"; };
+		E4234B9314B1D4F1F816933180EC05C5 /* GIFAnimatedImage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GIFAnimatedImage.swift; path = Sources/Image/GIFAnimatedImage.swift; sourceTree = "<group>"; };
+		E441DB99F964E0C8F08C8FFC2A823217 /* SQLite.swift-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "SQLite.swift-Info.plist"; sourceTree = "<group>"; };
+		E551F8CEC3B8064ABE9E67F2D3C94F6F /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Sources/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		E6B804E01BF1ED4F291E4405B136A8EA /* Connection+Aggregation.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "Connection+Aggregation.swift"; path = "Sources/SQLite/Core/Connection+Aggregation.swift"; sourceTree = "<group>"; };
+		E6FD578BD9AE0DFB645D9E51786FC8D2 /* Pods-PasteBoardEasyCopy-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-PasteBoardEasyCopy-frameworks.sh"; sourceTree = "<group>"; };
+		E7142050ED582D02370849D81E25B7C5 /* SchemaDefinitions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SchemaDefinitions.swift; path = Sources/SQLite/Schema/SchemaDefinitions.swift; sourceTree = "<group>"; };
+		E8CF5D25A52E1AFF544368B98320838E /* ImageView+Kingfisher.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = "ImageView+Kingfisher.swift"; path = "Sources/Extensions/ImageView+Kingfisher.swift"; sourceTree = "<group>"; };
+		ED5FC82CDCBFFF952988688F5431E984 /* Pods-PasteBoardEasyCopy.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PasteBoardEasyCopy.release.xcconfig"; sourceTree = "<group>"; };
+		ED65D003A6276B78FF3B8C105F6A061E /* NetworkMonitor.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = NetworkMonitor.swift; path = Sources/Networking/NetworkMonitor.swift; sourceTree = "<group>"; };
+		F36B2E7BB4C3E92E4DF7443FAFF3AE3F /* HotKey */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = HotKey; path = HotKey.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F40E0BBB0E302423CB2EDBCBD619447E /* Documentation.docc */ = {isa = PBXFileReference; includeInIndex = 1; name = Documentation.docc; path = Sources/Documentation.docc; sourceTree = "<group>"; };
+		F52CC3FD5E76D75C98F4DB8D48996F2A /* SchemaChanger.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SchemaChanger.swift; path = Sources/SQLite/Schema/SchemaChanger.swift; sourceTree = "<group>"; };
+		F5FA45A44C42CC2CA3A324A3E914CE19 /* SQLite.swift */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = SQLite.swift; path = SQLite.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		F988F7E9A5221FEB18E2D92CA8B3A55B /* Pods-PasteBoardEasyCopy-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PasteBoardEasyCopy-acknowledgements.plist"; sourceTree = "<group>"; };
+		F98B0D683089CB9BDFB117F55952FD10 /* Connection.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Connection.swift; path = Sources/SQLite/Core/Connection.swift; sourceTree = "<group>"; };
+		FB9E8C20A701889BD3FA474520B0CA91 /* Pods-PasteBoardEasyCopy-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-PasteBoardEasyCopy-dummy.m"; sourceTree = "<group>"; };
+		FBBDEDFAA8E895843FFDD5B4F230C501 /* HotKey.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = HotKey.modulemap; sourceTree = "<group>"; };
+		FD5DFD3FD5CE58E424E23A708D63E336 /* SQLite.swift.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SQLite.swift.debug.xcconfig; sourceTree = "<group>"; };
+		FECDCE663AAABA66F7F24A3C037519F1 /* SQLite.swift.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = SQLite.swift.release.xcconfig; sourceTree = "<group>"; };
+		FF50E18CB87D11811FA115535FF0106D /* Backup.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Backup.swift; path = Sources/SQLite/Core/Backup.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		50F12EF5213F715D3B7492F35F07457A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D322D23D20E26B57B9F2150B2C3D1B5 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		56E4B2FEA1BA121E1556B9BE87F939BF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA75C4CF765575C1E7C4E6D42F29AFBF /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		72B68A1BDEB403896F16933567C09A1D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				10809F03DCCE2DB97FD1E6AA78886646 /* AppKit.framework in Frameworks */,
+				5C07291C3B417A4EB860B9F73BAA9B1D /* Carbon.framework in Frameworks */,
+				7023C9A33476322F0E57430E1F6BB3A4 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8FCD0AC2990F067CF9A278CD105409C5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1DDF12598475008D8D5533CAFF3CDDC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE6929B1A4DCCF21A61CA133ED66B551 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79D4A433252F47493F2232BC533D6548 /* Accelerate.framework in Frameworks */,
+				89D502308B3DE023322A87CE580B9C00 /* CFNetwork.framework in Frameworks */,
+				A70B19910DD8725A1E851B4DE60E01A5 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2711C39CA453C95C8A9857115D0DC06F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				42AE55BB0A47086D0C5A75324A4DA630 /* PrivacyInfo.xcprivacy */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		2ACE96942E3E36A949B4CCBB98ADA6EA /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				973E323D42BC31BF2F7DB7EE3ED60001 /* Kingfisher.modulemap */,
+				9C7D533D1F023CB07F358FB494A78496 /* Kingfisher-dummy.m */,
+				CC0A114BB804CF8F8C9420293F01837B /* Kingfisher-Info.plist */,
+				523702CB965C2722D75A81216C9F2E80 /* Kingfisher-prefix.pch */,
+				ADF7C8A9080BD7A6FFE0EA8EF951C187 /* Kingfisher-umbrella.h */,
+				E0F7CC3EFC57605344A831514BDD9799 /* Kingfisher.debug.xcconfig */,
+				4E448C95517F3B3E7CADAED47EE6E283 /* Kingfisher.release.xcconfig */,
+				B8868848ACFE933FD1F17CE281175480 /* ResourceBundle-Kingfisher-Kingfisher-Info.plist */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/Kingfisher";
+			sourceTree = "<group>";
+		};
+		486636E4D8D459DA8E42DE501F1CC5FA /* standard */ = {
+			isa = PBXGroup;
+			children = (
+				948D3FE56477D8E0F18E3940432E45E6 /* AggregateFunctions.swift */,
+				FF50E18CB87D11811FA115535FF0106D /* Backup.swift */,
+				07743AF7470F9AFF19AA0AD19D2A7055 /* Blob.swift */,
+				C2F309A8BAE86AD93ECE8AE4F628A833 /* Coding.swift */,
+				9280508351B1B0DC74252004C84E4892 /* Collation.swift */,
+				F98B0D683089CB9BDFB117F55952FD10 /* Connection.swift */,
+				E6B804E01BF1ED4F291E4405B136A8EA /* Connection+Aggregation.swift */,
+				1EFC45B82A6DC532ADC795C193C8DEBD /* Connection+Attach.swift */,
+				B2DBFD573BE2A53D1AE7D3231BB546F1 /* Connection+Pragmas.swift */,
+				41F57606260CAC5733102E56C5811FBF /* Connection+Schema.swift */,
+				43AF85C637E996992B52604D21E32747 /* CoreFunctions.swift */,
+				01488B819FD56329C8EA3AEE1FABC422 /* CustomFunctions.swift */,
+				1AA227339AE4B979A7014E30B75B3ADF /* DateAndTimeFunctions.swift */,
+				681085CB52E71D06AE1ADB8ECD44394B /* Errors.swift */,
+				BD1E112FD847B24EEB0AF8972E7C424D /* Expression.swift */,
+				E2E826703CAD65EE631E617079BCC768 /* Foundation.swift */,
+				BD502AF371BECD96CAD845BFC4A655F6 /* FTS4.swift */,
+				0F7387A61C5301E4F28638B113D8DFCA /* FTS5.swift */,
+				51C4F3C3FC4BFF6FDF5AAE7E94EE8EB2 /* Helpers.swift */,
+				870CBF8ADDDBBB509BAD47EAD9EAE60D /* Operators.swift */,
+				9A402DC238C54393AF7F57CCCCA43754 /* Query.swift */,
+				BD37A40A3A013B790AB9C01637C89D74 /* Query+with.swift */,
+				5131A928DF94CF1B8F90093970CB6FEC /* Result.swift */,
+				904DC033FF5D5BB486AE2B253B212D70 /* RTree.swift */,
+				06538D25DD3C92CBE558E0CB85EABD20 /* Schema.swift */,
+				F52CC3FD5E76D75C98F4DB8D48996F2A /* SchemaChanger.swift */,
+				E7142050ED582D02370849D81E25B7C5 /* SchemaDefinitions.swift */,
+				BFEF371E427EF41D15D7B232CC0E4476 /* SchemaReader.swift */,
+				2C14A1F7CBDE9301573DFB26F6E68E50 /* Setter.swift */,
+				3B9207ED9B0983FF8698B0B22629CD96 /* SQLite.h */,
+				6CA7AC8CD1E933A85832CD4B75E787AC /* SQLiteFeature.swift */,
+				5D92D48B66380AD959632F98FE94EB39 /* SQLiteVersion.swift */,
+				1299D9E4E4BFC16A8C4EA8FB3FF29320 /* Statement.swift */,
+				18E3D55EE811CC051683835A197EC3E5 /* URIQueryParameter.swift */,
+				8BEE781E2318F362056EE4DB04724C5C /* Value.swift */,
+				E068EACECEB8CDCB2F84FD1B92F6382E /* WindowFunctions.swift */,
+				2711C39CA453C95C8A9857115D0DC06F /* Resources */,
+			);
+			name = standard;
+			sourceTree = "<group>";
+		};
+		65D7EAB9F14E1F84339418E456BD6E9E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F36B2E7BB4C3E92E4DF7443FAFF3AE3F /* HotKey */,
+				C3F44C782D64D7EB20B61CE3844EBFAD /* Kingfisher */,
+				C298ABB78D9B05529B89D8322DB2E7B0 /* Kingfisher-Kingfisher */,
+				7040ED24C6314878B82F7D130B157E43 /* Pods-PasteBoardEasyCopy */,
+				F5FA45A44C42CC2CA3A324A3E914CE19 /* SQLite.swift */,
+				C633027AEEA2B8BAA3C716FC19B9693A /* SQLite.swift-SQLite.swift */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		71E2BF9EF93C7F3AFB32482414C4DD30 /* SQLite.swift */ = {
+			isa = PBXGroup;
+			children = (
+				486636E4D8D459DA8E42DE501F1CC5FA /* standard */,
+				7E7220F17A7FC1642EA7396A5BDB3D85 /* Support Files */,
+			);
+			name = SQLite.swift;
+			path = SQLite.swift;
+			sourceTree = "<group>";
+		};
+		742B0D184EF5FC02E9DA7C5B13963C34 /* HotKey */ = {
+			isa = PBXGroup;
+			children = (
+				8831FA46F1BA78BF127EB12298D94611 /* HotKey.swift */,
+				3D8A6298080A23221409D679AC9086EB /* HotKeysController.swift */,
+				B43A3BB5EA634EA196880B749989F0A8 /* Key.swift */,
+				A82CDE5032DE4963B9AA0D2A190FA3F0 /* KeyCombo.swift */,
+				22A4B53CCE99ECD32D108279E061B50F /* KeyCombo+System.swift */,
+				7F0762EEFF12651A400E260ECC177978 /* NSEventModifierFlags+HotKey.swift */,
+				C5D36188EF2A5BE2268DD0CE90ACDEDA /* Support Files */,
+			);
+			name = HotKey;
+			path = HotKey;
+			sourceTree = "<group>";
+		};
+		7E7220F17A7FC1642EA7396A5BDB3D85 /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				D9BAEDD03C1E479F4258409F96CA6E58 /* ResourceBundle-SQLite.swift-SQLite.swift-Info.plist */,
+				6053B31ABAAD411CA5A186FA7D237722 /* SQLite.swift.modulemap */,
+				9026F437B0CCAC992B4E5E1BDF89DEEE /* SQLite.swift-dummy.m */,
+				E441DB99F964E0C8F08C8FFC2A823217 /* SQLite.swift-Info.plist */,
+				DBCDD58ED469E26A522D334173286F6F /* SQLite.swift-prefix.pch */,
+				B9A0A80C265943CEB130C71118CF6BEE /* SQLite.swift-umbrella.h */,
+				FD5DFD3FD5CE58E424E23A708D63E336 /* SQLite.swift.debug.xcconfig */,
+				FECDCE663AAABA66F7F24A3C037519F1 /* SQLite.swift.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/SQLite.swift";
+			sourceTree = "<group>";
+		};
+		7FBF5E50A8358B3481A13074AA97BE53 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A06A9F197AA28A7AF2105ACE86E8A75C /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		9A45E2C618A1B9DE6EA225789B2E4704 /* Pods-PasteBoardEasyCopy */ = {
+			isa = PBXGroup;
+			children = (
+				AC9FC4DD151A3AA6E177A5213BB8548C /* Pods-PasteBoardEasyCopy.modulemap */,
+				28369D5B9230EDD6553B78DB76F06847 /* Pods-PasteBoardEasyCopy-acknowledgements.markdown */,
+				F988F7E9A5221FEB18E2D92CA8B3A55B /* Pods-PasteBoardEasyCopy-acknowledgements.plist */,
+				FB9E8C20A701889BD3FA474520B0CA91 /* Pods-PasteBoardEasyCopy-dummy.m */,
+				E6FD578BD9AE0DFB645D9E51786FC8D2 /* Pods-PasteBoardEasyCopy-frameworks.sh */,
+				7657FDADA68F02D08EBB9B7B0B776C3F /* Pods-PasteBoardEasyCopy-Info.plist */,
+				1B4AB4AA82536CFA5165DC414B12F45D /* Pods-PasteBoardEasyCopy-umbrella.h */,
+				9DEFA514C9D8EC9DDF241CB3242E0CE7 /* Pods-PasteBoardEasyCopy.debug.xcconfig */,
+				ED5FC82CDCBFFF952988688F5431E984 /* Pods-PasteBoardEasyCopy.release.xcconfig */,
+			);
+			name = "Pods-PasteBoardEasyCopy";
+			path = "Target Support Files/Pods-PasteBoardEasyCopy";
+			sourceTree = "<group>";
+		};
+		A06A9F197AA28A7AF2105ACE86E8A75C /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				7227CBD4BD0E87946E356F32C9641A0F /* Accelerate.framework */,
+				90D0482C5010720C33F78A40A1C5CCFA /* AppKit.framework */,
+				731256D20092FB9068F7D64A1E92F906 /* Carbon.framework */,
+				59ED821364E97892E472B0D5689E20D9 /* CFNetwork.framework */,
+				90E2515A57E34237933AE1F8BC41EEF9 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		BCA84310B8FDB7380D1674D4B5C62E48 /* Targets Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				9A45E2C618A1B9DE6EA225789B2E4704 /* Pods-PasteBoardEasyCopy */,
+			);
+			name = "Targets Support Files";
+			sourceTree = "<group>";
+		};
+		C5D36188EF2A5BE2268DD0CE90ACDEDA /* Support Files */ = {
+			isa = PBXGroup;
+			children = (
+				FBBDEDFAA8E895843FFDD5B4F230C501 /* HotKey.modulemap */,
+				D07E560823E616D85A7EBA4389FBBB49 /* HotKey-dummy.m */,
+				E37A8855A095CB09AFA567A24D94E15C /* HotKey-Info.plist */,
+				8B4254635DC9DCF04997F82DD993B983 /* HotKey-prefix.pch */,
+				97A4E1047B7BFA45236FA7BD0A8CDFA5 /* HotKey-umbrella.h */,
+				3D02330BFF818924DC513674EDB0DFA9 /* HotKey.debug.xcconfig */,
+				3F3557AE658C67BCD058E9F5EE386F4B /* HotKey.release.xcconfig */,
+			);
+			name = "Support Files";
+			path = "../Target Support Files/HotKey";
+			sourceTree = "<group>";
+		};
+		CB0AA2430BD4DB77ED2E85A400DEDFC5 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				742B0D184EF5FC02E9DA7C5B13963C34 /* HotKey */,
+				FD9AE6240D03B34C607F83E3D23C0103 /* Kingfisher */,
+				71E2BF9EF93C7F3AFB32482414C4DD30 /* SQLite.swift */,
+			);
+			name = Pods;
+			sourceTree = "<group>";
+		};
+		CF1408CF629C7361332E53B88F7BD30C = {
+			isa = PBXGroup;
+			children = (
+				9D940727FF8FB9C785EB98E56350EF41 /* Podfile */,
+				7FBF5E50A8358B3481A13074AA97BE53 /* Frameworks */,
+				CB0AA2430BD4DB77ED2E85A400DEDFC5 /* Pods */,
+				65D7EAB9F14E1F84339418E456BD6E9E /* Products */,
+				BCA84310B8FDB7380D1674D4B5C62E48 /* Targets Support Files */,
+			);
+			sourceTree = "<group>";
+		};
+		E256F32E625FE94D56301C880C887E53 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				E551F8CEC3B8064ABE9E67F2D3C94F6F /* PrivacyInfo.xcprivacy */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		FD9AE6240D03B34C607F83E3D23C0103 /* Kingfisher */ = {
+			isa = PBXGroup;
+			children = (
+				517C520E36D03B3491F10ED91B7FD15C /* AnimatedImageView.swift */,
+				591211F63609CA89B0B0E8415816B7FD /* AuthenticationChallengeResponsable.swift */,
+				2AFA552215774CABABB89CEEC10A161E /* AVAssetImageDataProvider.swift */,
+				7641A175D0D65AB1A195DDC8C85E6C1A /* Box.swift */,
+				3F2A89CB3E2FD27EDEDAA1A354A707EC /* CacheSerializer.swift */,
+				6E21B7C46965843F7A5A9D6F94959DC9 /* CallbackQueue.swift */,
+				614BEB7C5713B9FEDC1286515011E689 /* CPListItem+Kingfisher.swift */,
+				623A4FE26C659B40FC55F63F51B5681A /* Delegate.swift */,
+				708E4F16E1180CCA008CECECC572662D /* DiskStorage.swift */,
+				70DB2019B10933F9ED8894861AC7C124 /* DisplayLink.swift */,
+				F40E0BBB0E302423CB2EDBCBD619447E /* Documentation.docc */,
+				24A777FECDA02D70CAC21F584D5BA6E5 /* ExtensionHelpers.swift */,
+				BDE75CBAC50B1B01FD990DEAF28D3ABB /* Filter.swift */,
+				90E661759AB5A6874774E7F5D7F98D7B /* FormatIndicatedCacheSerializer.swift */,
+				E4234B9314B1D4F1F816933180EC05C5 /* GIFAnimatedImage.swift */,
+				36298B3F23DB7185B0B5AED682F13F23 /* GraphicsContext.swift */,
+				10166E8ACC3A20BCB41E23E07C49A265 /* HasImageComponent+Kingfisher.swift */,
+				84D7B50EB7BB525F119FD3BE2C00EA40 /* Image.swift */,
+				95D8CDE26008A09F8D8E03186CEC0ABB /* ImageBinder.swift */,
+				3C8B10EACEFFCFA7330EE6E687D4244F /* ImageCache.swift */,
+				5B3E55521EB40E852F201CE37BD77230 /* ImageContext.swift */,
+				15C6EC964E49469947F922B8B09189B5 /* ImageDataProcessor.swift */,
+				84D7E2597258F271CB0F8B8592222ACD /* ImageDataProvider.swift */,
+				2C78FA31931B4FA06B604540B940F285 /* ImageDownloader.swift */,
+				748CCFD5F0BDD2AE152028479EF35285 /* ImageDownloader+LivePhoto.swift */,
+				A3C2B21E903F28B18880B021AD1B1D59 /* ImageDownloaderDelegate.swift */,
+				390FE9871CE06938C4DCC7E348ED4F56 /* ImageDrawing.swift */,
+				B56A46C88630DC878D4C52250D272113 /* ImageFormat.swift */,
+				ACB3DD7D696215725BDA3131064B74B6 /* ImageModifier.swift */,
+				3E8E201C78A572B21CBB8977AEE4DD8E /* ImagePrefetcher.swift */,
+				BE336DA183D1A405391AA9C0088FC42A /* ImageProcessor.swift */,
+				5F2BAEEEA842A3E0C19834E10FAE6C77 /* ImageProgressive.swift */,
+				0515E246C83DC5D442AD56D176B10CAB /* ImageTransition.swift */,
+				E8CF5D25A52E1AFF544368B98320838E /* ImageView+Kingfisher.swift */,
+				11C21646B64FA3A494C8AD2861C428F9 /* Indicator.swift */,
+				D35028C46A184D53B907342014FD3CD5 /* KF.swift */,
+				7C22BDA5BDA51E7C83ACF2799145C232 /* KFAnimatedImage.swift */,
+				2D3703854BA843349F826D4B1A632340 /* KFImage.swift */,
+				0547B11B96F3F77BB83996693F13EC33 /* KFImageOptions.swift */,
+				79F83ABDDA297E1F8E3F849EBF07E7C4 /* KFImageProtocol.swift */,
+				0F9EF4121E08052E250E02521C96BEB9 /* KFImageRenderer.swift */,
+				324F5F2D8DD6647FE4CDCC4D3614E786 /* KFOptionsSetter.swift */,
+				B9A30CB363F1A221549BCB436649859A /* Kingfisher.swift */,
+				DEB0635A3B9A3DB6CBFDF90D1CC478FB /* KingfisherError.swift */,
+				00B73BC4D03DFC6E55AD1976F676F9AE /* KingfisherManager.swift */,
+				719F5B2A072A121E6BDEEE8B32728639 /* KingfisherManager+LivePhoto.swift */,
+				9A45AC659C6093ED01865066B14414A3 /* KingfisherOptionsInfo.swift */,
+				6D92FA4B186FF10DE9F15B9A639BB894 /* LivePhotoSource.swift */,
+				2FA6EF0A0470904CDC5437494023F0C0 /* MemoryStorage.swift */,
+				A514F58E3957B2F6E34BC885C4ED9511 /* NetworkMetrics.swift */,
+				ED65D003A6276B78FF3B8C105F6A061E /* NetworkMonitor.swift */,
+				1B589DC666E6B0259FECC0A68EF3020B /* NSButton+Kingfisher.swift */,
+				03862FD8DAD15D410306C0FDE9201571 /* NSTextAttachment+Kingfisher.swift */,
+				AEFB84671E38361BAED3CD9EEDFA05D7 /* PHLivePhotoView+Kingfisher.swift */,
+				4C3167BB13B822A920FE34E951B5183B /* PHPickerResultImageDataProvider.swift */,
+				48F761E49637FD7CE3FE4EE1E415BDF9 /* Placeholder.swift */,
+				1B53873140095B899227C91C410A8428 /* RedirectHandler.swift */,
+				B648C8BD25B44C93493E4E658B5A59D7 /* RequestModifier.swift */,
+				77711E434CFEB0F561D9B66E052BB079 /* Resource.swift */,
+				7B08B9C02D37BB318CC36DF26A76223B /* Result.swift */,
+				16AE5A7B4EBB1D8FB2274B37A6E35D9E /* RetryStrategy.swift */,
+				84C3A18F49BFA27A0712CC63AB9A670B /* Runtime.swift */,
+				0DBE301AB15B8C5589C30479355BB50D /* SessionDataTask.swift */,
+				0353A53863D6E73673574D76F35F1AEE /* SessionDelegate.swift */,
+				AB5437278388930D9A2D0407E4AF8830 /* SizeExtensions.swift */,
+				AEC6D5D9B3910AB6ACD1F1E867ECDCE5 /* Source.swift */,
+				2ACB401A24DA50401AC21E92B8932ADF /* Storage.swift */,
+				10512D0106CB95099CAEDD9EAC570795 /* String+SHA256.swift */,
+				9F4AF969BA1150DDD35A59CA621A3722 /* UIButton+Kingfisher.swift */,
+				E256F32E625FE94D56301C880C887E53 /* Resources */,
+				2ACE96942E3E36A949B4CCBB98ADA6EA /* Support Files */,
+			);
+			name = Kingfisher;
+			path = Kingfisher;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		3D03102EBF2BF43EDF0E45365CB24D9A /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B62A66F12CBE9042A8F895032ACD8B8E /* Pods-PasteBoardEasyCopy-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		85B3B89C11B331678A4EBD0663A3FFB0 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0E0E427C93C014B50D46CC4DCE07E400 /* HotKey-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9B6EE7C20D1E8C719E7F078AB5A022DC /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F48DD1F8453D1AD9AE4EDF8A424CF302 /* Kingfisher-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C6F699CE6222F8CA2E08E50CB9E7518 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8099DCF9D94ADDA584F28FABC88F0434 /* SQLite.h in Headers */,
+				87F77D151C965038064EB57F24A39E24 /* SQLite.swift-umbrella.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		3F2C1776D90B62B156DB52C41A5C419C /* SQLite.swift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 37BA8448ABE62A0AEDC3D82CD5D958E6 /* Build configuration list for PBXNativeTarget "SQLite.swift" */;
+			buildPhases = (
+				9C6F699CE6222F8CA2E08E50CB9E7518 /* Headers */,
+				9686EB72B487D314131B3C8663607DC8 /* Sources */,
+				56E4B2FEA1BA121E1556B9BE87F939BF /* Frameworks */,
+				7DA66858A1524B6F03ADC2BCD86C11D7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6331DF7D3A34558CC11222E57BF6C9E1 /* PBXTargetDependency */,
+			);
+			name = SQLite.swift;
+			productName = SQLite;
+			productReference = F5FA45A44C42CC2CA3A324A3E914CE19 /* SQLite.swift */;
+			productType = "com.apple.product-type.framework";
+		};
+		40EE5F354ED49DAD143357ABC3ED9AAE /* SQLite.swift-SQLite.swift */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4DBFBE77D743C283389D6DC221F83B48 /* Build configuration list for PBXNativeTarget "SQLite.swift-SQLite.swift" */;
+			buildPhases = (
+				E60B14165B4314205A52CBBA623D6D69 /* Sources */,
+				A1DDF12598475008D8D5533CAFF3CDDC /* Frameworks */,
+				1120FEBD3D2309F916B06478F19B0A18 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "SQLite.swift-SQLite.swift";
+			productName = SQLite.swift;
+			productReference = C633027AEEA2B8BAA3C716FC19B9693A /* SQLite.swift-SQLite.swift */;
+			productType = "com.apple.product-type.bundle";
+		};
+		5475D916BCB7D34BFD2A1ABA006D18D0 /* Pods-PasteBoardEasyCopy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8C514D7EC123B10B7B165D14CE6F9507 /* Build configuration list for PBXNativeTarget "Pods-PasteBoardEasyCopy" */;
+			buildPhases = (
+				3D03102EBF2BF43EDF0E45365CB24D9A /* Headers */,
+				95A0ED65F3F7BF73E943EEC3ABEE6450 /* Sources */,
+				50F12EF5213F715D3B7492F35F07457A /* Frameworks */,
+				4D5B028D5EF0056CD35763C417F22432 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ECE1DF14330C7F5788390419D1135EF2 /* PBXTargetDependency */,
+				27AAD6B11849412C3201E5EA178A97B1 /* PBXTargetDependency */,
+				BDCABA81DBAF2398110F252F6E96E782 /* PBXTargetDependency */,
+			);
+			name = "Pods-PasteBoardEasyCopy";
+			productName = Pods_PasteBoardEasyCopy;
+			productReference = 7040ED24C6314878B82F7D130B157E43 /* Pods-PasteBoardEasyCopy */;
+			productType = "com.apple.product-type.framework";
+		};
+		9828BBC09E9FB1238624113D7456E59E /* Kingfisher-Kingfisher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8265FB1DCCD970920134CCF1F3298998 /* Build configuration list for PBXNativeTarget "Kingfisher-Kingfisher" */;
+			buildPhases = (
+				BCD76C64245EA9B0AC629F77A2095768 /* Sources */,
+				8FCD0AC2990F067CF9A278CD105409C5 /* Frameworks */,
+				55309C71FBA13700FEEACDF3DD0CA20A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Kingfisher-Kingfisher";
+			productName = Kingfisher;
+			productReference = C298ABB78D9B05529B89D8322DB2E7B0 /* Kingfisher-Kingfisher */;
+			productType = "com.apple.product-type.bundle";
+		};
+		DB4D977E4336D9F2E9E510A33CD1DB6D /* HotKey */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2EFDD847EE1651205A2EBC79BCB63438 /* Build configuration list for PBXNativeTarget "HotKey" */;
+			buildPhases = (
+				85B3B89C11B331678A4EBD0663A3FFB0 /* Headers */,
+				CB9AF571A93F8890D643265A330AD3DE /* Sources */,
+				72B68A1BDEB403896F16933567C09A1D /* Frameworks */,
+				AFA26E8E1796A970D68F68370C98AA53 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HotKey;
+			productName = HotKey;
+			productReference = F36B2E7BB4C3E92E4DF7443FAFF3AE3F /* HotKey */;
+			productType = "com.apple.product-type.framework";
+		};
+		E8022D22FAA6690B5E1C379C1BCE1491 /* Kingfisher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 98647C3A6587231ACAECA1168145643E /* Build configuration list for PBXNativeTarget "Kingfisher" */;
+			buildPhases = (
+				9B6EE7C20D1E8C719E7F078AB5A022DC /* Headers */,
+				8551080E81B37AF3CDF0A479284C51DA /* Sources */,
+				EE6929B1A4DCCF21A61CA133ED66B551 /* Frameworks */,
+				470826BBA0814FDDE2A5A7703EBDD05F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				04429BF0569BE1B40ED39ADF583F1F35 /* PBXTargetDependency */,
+			);
+			name = Kingfisher;
+			productName = Kingfisher;
+			productReference = C3F44C782D64D7EB20B61CE3844EBFAD /* Kingfisher */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		BFDFE7DC352907FC980B868725387E98 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 65D7EAB9F14E1F84339418E456BD6E9E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				DB4D977E4336D9F2E9E510A33CD1DB6D /* HotKey */,
+				E8022D22FAA6690B5E1C379C1BCE1491 /* Kingfisher */,
+				9828BBC09E9FB1238624113D7456E59E /* Kingfisher-Kingfisher */,
+				5475D916BCB7D34BFD2A1ABA006D18D0 /* Pods-PasteBoardEasyCopy */,
+				3F2C1776D90B62B156DB52C41A5C419C /* SQLite.swift */,
+				40EE5F354ED49DAD143357ABC3ED9AAE /* SQLite.swift-SQLite.swift */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		1120FEBD3D2309F916B06478F19B0A18 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3DBEFD6440D9347EE247B8F538644E30 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		470826BBA0814FDDE2A5A7703EBDD05F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DFA21E9AD02D98561B0BBDBAA685365F /* Kingfisher-Kingfisher in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4D5B028D5EF0056CD35763C417F22432 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		55309C71FBA13700FEEACDF3DD0CA20A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E0AFEF334338A540D514F5ABA35F1F08 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7DA66858A1524B6F03ADC2BCD86C11D7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F88FD1402F921A0BE5B90CB3ACDCEA7C /* SQLite.swift-SQLite.swift in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AFA26E8E1796A970D68F68370C98AA53 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8551080E81B37AF3CDF0A479284C51DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				932D0C7CF0279BB9207D2036031B4CFB /* AnimatedImageView.swift in Sources */,
+				B1C6F62562C541B3C72B8847C2517EB0 /* AuthenticationChallengeResponsable.swift in Sources */,
+				C02C68AD7011EACF0393A65184EBC632 /* AVAssetImageDataProvider.swift in Sources */,
+				CEAE36294986EF2140CD5EA3FC8CA4BB /* Box.swift in Sources */,
+				C2ACE0F8E46F7CC7BA5C81067E47C509 /* CacheSerializer.swift in Sources */,
+				0C23EA3E819BEE11A5EF249D8894DCE1 /* CallbackQueue.swift in Sources */,
+				1A17C411AC29D4A891D901F73CA2B660 /* CPListItem+Kingfisher.swift in Sources */,
+				5006AA7B1B5F87CA179C28835F5C2637 /* Delegate.swift in Sources */,
+				40C4B549DF7A9A1347FD3E18C173F5B9 /* DiskStorage.swift in Sources */,
+				E8D98194184B1515D85FA7721FB63E4E /* DisplayLink.swift in Sources */,
+				6D66ECCFBAA08D57F79D3314E73B637A /* Documentation.docc in Sources */,
+				4AD959FCDAE41904D089D96417A6A905 /* ExtensionHelpers.swift in Sources */,
+				0DA7409F1A5E7100524A95396F2CFAE9 /* Filter.swift in Sources */,
+				194FBF6B8152BC102BD55E9908996778 /* FormatIndicatedCacheSerializer.swift in Sources */,
+				026CA6C5F5B285BAFB80D2B926214FC6 /* GIFAnimatedImage.swift in Sources */,
+				D1027BA38CFA4B2C03B2879BD63EEBFA /* GraphicsContext.swift in Sources */,
+				B179A069F9A7051F807B0FA5912F1302 /* HasImageComponent+Kingfisher.swift in Sources */,
+				004F316A6C497103D71C0FAA61815D6E /* Image.swift in Sources */,
+				A648E271D61BA6AB9981270FCD5EDE57 /* ImageBinder.swift in Sources */,
+				4CFC69FF8CDBA997CE0A646EFA1CA257 /* ImageCache.swift in Sources */,
+				24C76A5112A174FF1F2807EB5713B1D8 /* ImageContext.swift in Sources */,
+				FE7179B8736EA39B7D6EB41F15413199 /* ImageDataProcessor.swift in Sources */,
+				5F35C87B4AFCB542B14A037DD1A22573 /* ImageDataProvider.swift in Sources */,
+				E90DBF40AAD3C65189A0ED3173D7E48F /* ImageDownloader.swift in Sources */,
+				4E2CC981629BB3E7B418D60CF6C8C1DF /* ImageDownloader+LivePhoto.swift in Sources */,
+				DE4B3EE6DEA8515F58815201F9986FC8 /* ImageDownloaderDelegate.swift in Sources */,
+				269FDA9A8D0D79BA26A3E446DED22950 /* ImageDrawing.swift in Sources */,
+				13D8D95D862B04E7291BBDE86AB74710 /* ImageFormat.swift in Sources */,
+				60642BF4A51AFE422D714494889E2481 /* ImageModifier.swift in Sources */,
+				0740C4096C50FA1907EF6DEE7913F388 /* ImagePrefetcher.swift in Sources */,
+				1744D96D4710C7187A2749C6894C9F5B /* ImageProcessor.swift in Sources */,
+				00AA8AA85D38C8BC22C6B04CE111681F /* ImageProgressive.swift in Sources */,
+				54773885100D0D01911116E524BC3CA5 /* ImageTransition.swift in Sources */,
+				194403F2988D0BF31A86BD2B20B938E7 /* ImageView+Kingfisher.swift in Sources */,
+				60F267B187487E652AAC73B190979A9F /* Indicator.swift in Sources */,
+				597B9A695093CED7D70A628060A35E47 /* KF.swift in Sources */,
+				64150A6E0B98B3933743BDBC20FBF442 /* KFAnimatedImage.swift in Sources */,
+				27CCDBBBFD0668C06B8D82349EA19F35 /* KFImage.swift in Sources */,
+				3C4BB586ECE7CF8AAC3E4DAE59CD46A2 /* KFImageOptions.swift in Sources */,
+				143DBA9D7742B8FC08D8C457EBEE1E88 /* KFImageProtocol.swift in Sources */,
+				1C156563F7E93DAF63793F5BE12A3D7E /* KFImageRenderer.swift in Sources */,
+				C3A993FC3FEF6B40D5AC1C4222DC4B36 /* KFOptionsSetter.swift in Sources */,
+				1A38C9F68AC5E43991A432F6FAEE940B /* Kingfisher.swift in Sources */,
+				BA99501B8BC9DB44D6BC4489A42D2733 /* Kingfisher-dummy.m in Sources */,
+				A359A9590270EBD5239B74810513B06E /* KingfisherError.swift in Sources */,
+				0E74C14861B854BFD2EC91FCB62858B1 /* KingfisherManager.swift in Sources */,
+				DF34780B93644149EBBA66C1B2849DB7 /* KingfisherManager+LivePhoto.swift in Sources */,
+				2CC39F091A43A215B70AE098DF21FFAF /* KingfisherOptionsInfo.swift in Sources */,
+				42DED703FEA8ECD8E652B61F6C4C4DDA /* LivePhotoSource.swift in Sources */,
+				8EFC8F0984D2EC1915A097441B25AB2C /* MemoryStorage.swift in Sources */,
+				655C7DCE3F98C90234D4A5C51B4427C0 /* NetworkMetrics.swift in Sources */,
+				6B23B27A025E12BD2178FEAE0299AECC /* NetworkMonitor.swift in Sources */,
+				53DC509E46BE0055ABDBE216182373DC /* NSButton+Kingfisher.swift in Sources */,
+				CAC4F2A440B233CFD4CD58B47A4A094F /* NSTextAttachment+Kingfisher.swift in Sources */,
+				0039AFB140E1F79AE297922569677FC8 /* PHLivePhotoView+Kingfisher.swift in Sources */,
+				3071F5F82DE755ECFA79B32C35FBDA18 /* PHPickerResultImageDataProvider.swift in Sources */,
+				8DD828CE5D1F86AE96E6D22CF93475D3 /* Placeholder.swift in Sources */,
+				386DD088FB959BD87617F36E7427B4C5 /* RedirectHandler.swift in Sources */,
+				10C3C48065E33F0B885CFBF639CEC4E0 /* RequestModifier.swift in Sources */,
+				63178AA92D48458084626F1C3D9F2716 /* Resource.swift in Sources */,
+				3E4E111A3C368DC24201AFA823BF28F6 /* Result.swift in Sources */,
+				1572DDEFF4072FCB908E5DFBAFE897BA /* RetryStrategy.swift in Sources */,
+				575D0F01E859AB5EA00FF0357ED5DC77 /* Runtime.swift in Sources */,
+				05A41F8ED563B26028AE31A442C21616 /* SessionDataTask.swift in Sources */,
+				95307909893420DADEE5BBB60A2F16B1 /* SessionDelegate.swift in Sources */,
+				5DBF7F0CA42D3FF7803F7022DF6D2761 /* SizeExtensions.swift in Sources */,
+				AB91D16FD35D00766876027107638010 /* Source.swift in Sources */,
+				A0C9965985479E34C8D50E16C75112B1 /* Storage.swift in Sources */,
+				0DDA939C07AD0A8EC24EF8CF6F5D8AB1 /* String+SHA256.swift in Sources */,
+				E00EF0A2300282134B33E31624F68550 /* UIButton+Kingfisher.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		95A0ED65F3F7BF73E943EEC3ABEE6450 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F7E4E6093347D42667B8A507AD05135 /* Pods-PasteBoardEasyCopy-dummy.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9686EB72B487D314131B3C8663607DC8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				32074EDAF8BF3B9E5CCA5417F9AD5118 /* AggregateFunctions.swift in Sources */,
+				E3D3F9419DA7E3770381DF58BD68AF63 /* Backup.swift in Sources */,
+				778BECE1C8FE0D83539B411E55D4FA7B /* Blob.swift in Sources */,
+				8ED665501D9601A4E2482C25D6DDA215 /* Coding.swift in Sources */,
+				E8CB5306E5333F36BE9CBE8E4AFEE577 /* Collation.swift in Sources */,
+				9FB096B03F8B3DE217AF4324943B8E2E /* Connection.swift in Sources */,
+				FCF4F93F71444D8F3DC3808324436B7B /* Connection+Aggregation.swift in Sources */,
+				B0EE9386D8570FA7E3E6AF0E2F01B864 /* Connection+Attach.swift in Sources */,
+				CF4DDFB2A0D1F070234FFD8FC37C381D /* Connection+Pragmas.swift in Sources */,
+				BE0C24E9E71860974EB7B311719BCE8F /* Connection+Schema.swift in Sources */,
+				8F51AAB461FBECB9B63948E0BDF61B60 /* CoreFunctions.swift in Sources */,
+				6A70BDDFE4DD303C7E06918CA026F9FB /* CustomFunctions.swift in Sources */,
+				BDA50E25F57D25C56512B2B679B619FB /* DateAndTimeFunctions.swift in Sources */,
+				7AF3C2BA4954A2C7BF0040976F44F82A /* Errors.swift in Sources */,
+				B2600935EE840E67C3D0BB822BD52A45 /* Expression.swift in Sources */,
+				424C96A61E84A2F927D666B27E463BA8 /* Foundation.swift in Sources */,
+				45BA4599153D7335BFFA7173C96117D6 /* FTS4.swift in Sources */,
+				7A21919C534FA1E2DD2BC2252B698FBE /* FTS5.swift in Sources */,
+				EA88886C1DECBFDAA29A8882CB8775DD /* Helpers.swift in Sources */,
+				C578B54A8AB2D5B27FB283C05166D6E7 /* Operators.swift in Sources */,
+				466FBEF8990E0B945105C4E210A4A872 /* Query.swift in Sources */,
+				885775A79226B1CE8587C6ACDEB5921F /* Query+with.swift in Sources */,
+				C3EA047ED46C6291B9BF7C2B9F0FFCB8 /* Result.swift in Sources */,
+				40D2AE91CCD5A091B30F77DF0E670BAA /* RTree.swift in Sources */,
+				E0956F88C20F1C7F57D6ED03E5730F5E /* Schema.swift in Sources */,
+				30C6C53BCD85BA0F1F89CAA6C7081645 /* SchemaChanger.swift in Sources */,
+				EFACF6F22AB6917BAA805ED1FBF9C315 /* SchemaDefinitions.swift in Sources */,
+				5DE7A092A4A20781E3D48DA29DDE3284 /* SchemaReader.swift in Sources */,
+				92DBDE8CE9615E86D4E0E7280F9DC6FD /* Setter.swift in Sources */,
+				9A9AB27D2D0E6EAC16DD3B48EEF12491 /* SQLite.swift-dummy.m in Sources */,
+				BD0544915ED0E34F09D366D70C49263B /* SQLiteFeature.swift in Sources */,
+				47597F7696C79365F736044AF1F10E84 /* SQLiteVersion.swift in Sources */,
+				86CC7F3ED28ACF6F8CD68A671E6FC64E /* Statement.swift in Sources */,
+				24B3686B59C2D62BA8F628DFE7499DA9 /* URIQueryParameter.swift in Sources */,
+				F1E93EAD4217A07C926CB37FAD1B6FC1 /* Value.swift in Sources */,
+				664F861537AB9D9A1179E2437DE23D24 /* WindowFunctions.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCD76C64245EA9B0AC629F77A2095768 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB9AF571A93F8890D643265A330AD3DE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF478800ADF166A713D880EC6399B254 /* HotKey.swift in Sources */,
+				1D9288B51A30A289E04B20FC910A5829 /* HotKey-dummy.m in Sources */,
+				15BEBE83D1713F34D208F45F543480AE /* HotKeysController.swift in Sources */,
+				8B4D618CFF2065B0DC53CF27795D86C0 /* Key.swift in Sources */,
+				54CD3300A713273C427EE86C557678AA /* KeyCombo.swift in Sources */,
+				2FAE1CA777E59E8F380390E07AE00F6C /* KeyCombo+System.swift in Sources */,
+				F8DFE7B9209EBF7D18CD96FDD7C127C1 /* NSEventModifierFlags+HotKey.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E60B14165B4314205A52CBBA623D6D69 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		04429BF0569BE1B40ED39ADF583F1F35 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "Kingfisher-Kingfisher";
+			target = 9828BBC09E9FB1238624113D7456E59E /* Kingfisher-Kingfisher */;
+			targetProxy = 9087628B7326A4430271F98D70D37972 /* PBXContainerItemProxy */;
+		};
+		27AAD6B11849412C3201E5EA178A97B1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = Kingfisher;
+			target = E8022D22FAA6690B5E1C379C1BCE1491 /* Kingfisher */;
+			targetProxy = 1D592B52E99831CEA3BAF7DA6B704A02 /* PBXContainerItemProxy */;
+		};
+		6331DF7D3A34558CC11222E57BF6C9E1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = "SQLite.swift-SQLite.swift";
+			target = 40EE5F354ED49DAD143357ABC3ED9AAE /* SQLite.swift-SQLite.swift */;
+			targetProxy = 63DCC7C3EAE29EA8FF6173916F11BA2F /* PBXContainerItemProxy */;
+		};
+		BDCABA81DBAF2398110F252F6E96E782 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = SQLite.swift;
+			target = 3F2C1776D90B62B156DB52C41A5C419C /* SQLite.swift */;
+			targetProxy = 3F3C3BE0A5191383BC868D47AB3776D9 /* PBXContainerItemProxy */;
+		};
+		ECE1DF14330C7F5788390419D1135EF2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = HotKey;
+			target = DB4D977E4336D9F2E9E510A33CD1DB6D /* HotKey */;
+			targetProxy = 95C77B406A549C9081B9272878F3336A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		313EEAB94675603C8F1BA952291233BD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E0F7CC3EFC57605344A831514BDD9799 /* Kingfisher.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/Kingfisher";
+				IBSC_MODULE = Kingfisher;
+				INFOPLIST_FILE = "Target Support Files/Kingfisher/ResourceBundle-Kingfisher-Kingfisher-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				PRODUCT_NAME = Kingfisher;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Debug;
+		};
+		3B78A1BE41AC87518C15BC3BF2C504F3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9DEFA514C9D8EC9DDF241CB3242E0CE7 /* Pods-PasteBoardEasyCopy.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = "Target Support Files/Pods-PasteBoardEasyCopy/Pods-PasteBoardEasyCopy-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 15.3;
+				MODULEMAP_FILE = "Target Support Files/Pods-PasteBoardEasyCopy/Pods-PasteBoardEasyCopy.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		75287254751F0311A54ACC882920ED54 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3F3557AE658C67BCD058E9F5EE386F4B /* HotKey.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/HotKey/HotKey-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/HotKey/HotKey-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MODULEMAP_FILE = "Target Support Files/HotKey/HotKey.modulemap";
+				PRODUCT_MODULE_NAME = HotKey;
+				PRODUCT_NAME = HotKey;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		86051A33AFED9304E2D98C49C21A1CAA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FD5DFD3FD5CE58E424E23A708D63E336 /* SQLite.swift.debug.xcconfig */;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/SQLite.swift";
+				IBSC_MODULE = SQLite;
+				INFOPLIST_FILE = "Target Support Files/SQLite.swift/ResourceBundle-SQLite.swift-SQLite.swift-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				PRODUCT_NAME = SQLite.swift;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Debug;
+		};
+		8E3A1B00E703AB3869A43D9DB2ED4047 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_RELEASE=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.3;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Release;
+		};
+		978753FD567C9580AE82EF800F488BE8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"POD_CONFIGURATION_DEBUG=1",
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.3;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = NO;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				SYMROOT = "${SRCROOT}/../build";
+			};
+			name = Debug;
+		};
+		A44685D4E2A606FDAEC33A0EF2CE9BD9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4E448C95517F3B3E7CADAED47EE6E283 /* Kingfisher.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/Kingfisher/Kingfisher-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/Kingfisher/Kingfisher-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Kingfisher/Kingfisher.modulemap";
+				PRODUCT_MODULE_NAME = Kingfisher;
+				PRODUCT_NAME = Kingfisher;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		C967D2437FF05A0B198F7673222978DF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FD5DFD3FD5CE58E424E23A708D63E336 /* SQLite.swift.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/SQLite.swift/SQLite.swift-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/SQLite.swift/SQLite.swift-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MODULEMAP_FILE = "Target Support Files/SQLite.swift/SQLite.swift.modulemap";
+				PRODUCT_MODULE_NAME = SQLite;
+				PRODUCT_NAME = SQLite;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		CD8AAC1976EB93D6EE49B73A6BE6367E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3D02330BFF818924DC513674EDB0DFA9 /* HotKey.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/HotKey/HotKey-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/HotKey/HotKey-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MODULEMAP_FILE = "Target Support Files/HotKey/HotKey.modulemap";
+				PRODUCT_MODULE_NAME = HotKey;
+				PRODUCT_NAME = HotKey;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		D4D87FA2B53F4BC87C0E0192C1CDEC1A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = E0F7CC3EFC57605344A831514BDD9799 /* Kingfisher.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/Kingfisher/Kingfisher-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/Kingfisher/Kingfisher-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				MODULEMAP_FILE = "Target Support Files/Kingfisher/Kingfisher.modulemap";
+				PRODUCT_MODULE_NAME = Kingfisher;
+				PRODUCT_NAME = Kingfisher;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		E717DCC686BC6BE56385DF773FD57CCE /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FECDCE663AAABA66F7F24A3C037519F1 /* SQLite.swift.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/SQLite.swift";
+				IBSC_MODULE = SQLite;
+				INFOPLIST_FILE = "Target Support Files/SQLite.swift/ResourceBundle-SQLite.swift-SQLite.swift-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				PRODUCT_NAME = SQLite.swift;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Release;
+		};
+		EA3FA17E83A570A0348AAFD181159A59 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4E448C95517F3B3E7CADAED47EE6E283 /* Kingfisher.release.xcconfig */;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				COMBINE_HIDPI_IMAGES = YES;
+				CONFIGURATION_BUILD_DIR = "$(BUILD_DIR)/$(CONFIGURATION)$(EFFECTIVE_PLATFORM_NAME)/Kingfisher";
+				IBSC_MODULE = Kingfisher;
+				INFOPLIST_FILE = "Target Support Files/Kingfisher/ResourceBundle-Kingfisher-Kingfisher-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Bundles";
+				MACOSX_DEPLOYMENT_TARGET = 10.15;
+				PRODUCT_NAME = Kingfisher;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				WRAPPER_EXTENSION = bundle;
+			};
+			name = Release;
+		};
+		EC711810D49843681D4C1B7FA6B65504 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = ED5FC82CDCBFFF952988688F5431E984 /* Pods-PasteBoardEasyCopy.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = "Target Support Files/Pods-PasteBoardEasyCopy/Pods-PasteBoardEasyCopy-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACH_O_TYPE = staticlib;
+				MACOSX_DEPLOYMENT_TARGET = 15.3;
+				MODULEMAP_FILE = "Target Support Files/Pods-PasteBoardEasyCopy/Pods-PasteBoardEasyCopy.modulemap";
+				OTHER_LDFLAGS = "";
+				OTHER_LIBTOOLFLAGS = "";
+				PODS_ROOT = "$(SRCROOT)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.${PRODUCT_NAME:rfc1034identifier}";
+				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+		F67AB2D437F595CEE762F3FF53B8013D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FECDCE663AAABA66F7F24A3C037519F1 /* SQLite.swift.release.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD_64_BIT)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/SQLite.swift/SQLite.swift-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/SQLite.swift/SQLite.swift-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MODULEMAP_FILE = "Target Support Files/SQLite.swift/SQLite.swift.modulemap";
+				PRODUCT_MODULE_NAME = SQLite;
+				PRODUCT_NAME = SQLite;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 5;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2EFDD847EE1651205A2EBC79BCB63438 /* Build configuration list for PBXNativeTarget "HotKey" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CD8AAC1976EB93D6EE49B73A6BE6367E /* Debug */,
+				75287254751F0311A54ACC882920ED54 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		37BA8448ABE62A0AEDC3D82CD5D958E6 /* Build configuration list for PBXNativeTarget "SQLite.swift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C967D2437FF05A0B198F7673222978DF /* Debug */,
+				F67AB2D437F595CEE762F3FF53B8013D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4821239608C13582E20E6DA73FD5F1F9 /* Build configuration list for PBXProject "Pods" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				978753FD567C9580AE82EF800F488BE8 /* Debug */,
+				8E3A1B00E703AB3869A43D9DB2ED4047 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4DBFBE77D743C283389D6DC221F83B48 /* Build configuration list for PBXNativeTarget "SQLite.swift-SQLite.swift" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				86051A33AFED9304E2D98C49C21A1CAA /* Debug */,
+				E717DCC686BC6BE56385DF773FD57CCE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8265FB1DCCD970920134CCF1F3298998 /* Build configuration list for PBXNativeTarget "Kingfisher-Kingfisher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				313EEAB94675603C8F1BA952291233BD /* Debug */,
+				EA3FA17E83A570A0348AAFD181159A59 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8C514D7EC123B10B7B165D14CE6F9507 /* Build configuration list for PBXNativeTarget "Pods-PasteBoardEasyCopy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3B78A1BE41AC87518C15BC3BF2C504F3 /* Debug */,
+				EC711810D49843681D4C1B7FA6B65504 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		98647C3A6587231ACAECA1168145643E /* Build configuration list for PBXNativeTarget "Kingfisher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D4D87FA2B53F4BC87C0E0192C1CDEC1A /* Debug */,
+				A44685D4E2A606FDAEC33A0EF2CE9BD9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = BFDFE7DC352907FC980B868725387E98 /* Project object */;
+}
