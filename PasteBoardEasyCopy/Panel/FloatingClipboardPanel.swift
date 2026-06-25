@@ -25,8 +25,34 @@ struct FloatingClipboardPanel: View {
                             TabChip(
                                 name: tab.name,
                                 isSelected: tab.id == viewModel.selectedTabId,
-                                onTap: { viewModel.selectedTabId = tab.id }
+                                onTap: { viewModel.selectedTabId = tab.id },
+                                onDropItem: { itemId in
+                                    viewModel.moveItem(id: itemId, toTab: tab.id)
+                                },
+                                isDefault: tab.id == "default",
+                                renameAction: {
+                                    showRenameAlert(tabId: tab.id, currentName: tab.name)
+                                },
+                                deleteAction: {
+                                    viewModel.deleteTab(id: tab.id)
+                                }
                             )
+                        }
+
+                        // + 新建按钮
+                        Button(action: { showNewTabAlert() }) {
+                            Image(systemName: "plus")
+                                .font(.system(size: 12, weight: .medium))
+                                .frame(width: 24, height: tabChipHeight)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 6)
+                                        .fill(Color(white: 0.9))
+                                )
+                        }
+                        .buttonStyle(.plain)
+                        .onDrop(of: ["public.utf8-plain-text"], isTargeted: nil) { providers in
+                            handleNewTabDrop(providers: providers)
+                            return true
                         }
                     }
                     .padding(.horizontal, 12)
@@ -63,12 +89,89 @@ struct FloatingClipboardPanel: View {
         .cornerRadius(12)
         .shadow(radius: 4)
     }
+
+    // MARK: - Alert Helpers
+
+    @State private var pendingDropItemId: UUID? = nil
+
+    private func showNewTabAlert() {
+        let alert = NSAlert()
+        alert.messageText = "新建分类"
+        alert.informativeText = "输入分类名称："
+        let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 200, height: 24))
+        textField.placeholderString = "分类名称"
+        alert.accessoryView = textField
+        alert.addButton(withTitle: "确定")
+        alert.addButton(withTitle: "取消")
+        if alert.runModal() == .alertFirstButtonReturn {
+            let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
+            if !name.isEmpty {
+                viewModel.addTab(name: name)
+            }
+        }
+    }
+
+    private func showRenameAlert(tabId: String, currentName: String) {
+        let alert = NSAlert()
+        alert.messageText = "重命名分类"
+        let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 200, height: 24))
+        textField.stringValue = currentName
+        alert.accessoryView = textField
+        alert.addButton(withTitle: "确定")
+        alert.addButton(withTitle: "取消")
+        if alert.runModal() == .alertFirstButtonReturn {
+            let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
+            if !name.isEmpty {
+                viewModel.renameTab(id: tabId, name: name)
+            }
+        }
+    }
+
+    private func handleNewTabDrop(providers: [NSItemProvider]) {
+        for provider in providers {
+            provider.loadItem(forTypeIdentifier: "public.utf8-plain-text", options: nil) { data, _ in
+                if let data = data as? Data,
+                   let uuidString = String(data: data, encoding: .utf8),
+                   let uuid = UUID(uuidString: uuidString) {
+                    DispatchQueue.main.async {
+                        pendingDropItemId = uuid
+                        showNewTabAlertWithItem()
+                    }
+                }
+            }
+        }
+    }
+
+    private func showNewTabAlertWithItem() {
+        let alert = NSAlert()
+        alert.messageText = "新建分类"
+        alert.informativeText = "输入分类名称："
+        let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 200, height: 24))
+        textField.placeholderString = "分类名称"
+        alert.accessoryView = textField
+        alert.addButton(withTitle: "确定")
+        alert.addButton(withTitle: "取消")
+        if alert.runModal() == .alertFirstButtonReturn {
+            let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
+            if !name.isEmpty {
+                viewModel.addTab(name: name)
+                if let itemId = pendingDropItemId {
+                    viewModel.moveItem(id: itemId, toTab: viewModel.selectedTabId)
+                }
+            }
+        }
+        pendingDropItemId = nil
+    }
 }
 
 struct TabChip: View {
     let name: String
     let isSelected: Bool
     let onTap: () -> Void
+    var onDropItem: ((UUID) -> Void)?
+    var isDefault: Bool = false
+    var renameAction: (() -> Void)?
+    var deleteAction: (() -> Void)?
 
     @State private var isHovering = false
 
@@ -84,6 +187,34 @@ struct TabChip: View {
             )
             .onHover { isHovering = $0 }
             .onTapGesture { onTap() }
+            .onDrop(of: ["public.utf8-plain-text"], isTargeted: nil) { providers in
+                handleDrop(providers: providers)
+            }
+            .contextMenu {
+                if !isDefault {
+                    Button("重命名") {
+                        renameAction?()
+                    }
+                    Button("删除") {
+                        deleteAction?()
+                    }
+                }
+            }
+    }
+
+    private func handleDrop(providers: [NSItemProvider]) -> Bool {
+        for provider in providers {
+            provider.loadItem(forTypeIdentifier: "public.utf8-plain-text", options: nil) { data, _ in
+                if let data = data as? Data,
+                   let uuidString = String(data: data, encoding: .utf8),
+                   let uuid = UUID(uuidString: uuidString) {
+                    DispatchQueue.main.async {
+                        onDropItem?(uuid)
+                    }
+                }
+            }
+        }
+        return true
     }
 }
 
@@ -187,6 +318,9 @@ struct ClipboardItemCard: View {
         .animation(.easeInOut(duration: 0.15), value: isSelected)
         .onHover { hovering in
             isHovering = hovering
+        }
+        .onDrag {
+            NSItemProvider(object: item.id.uuidString as NSString)
         }
         .onTapGesture {
             // 触发选中动画
