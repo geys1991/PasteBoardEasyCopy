@@ -7,53 +7,80 @@
 
 import SwiftUI
 import Combine
+import AppKit
 
 final class ClipboardViewModel: ObservableObject {
 
-    @Published var items: [String] = []
+    @Published var items: [ClipboardItem] = []
+    @Published var selectedTabId: String = "default"
+    @Published var tabs: [TabConfig] = []
 
     private var clipboardManager: ClipboardManager
-    private var clipboardMonitor: ClipboardMonitor?
+    private let tabManager = ClipboardTabManager()
     private var cancellables = Set<AnyCancellable>()
-    
-    // 当复制完成时的回调，用于隐藏面板
+
     var onItemCopied: (() -> Void)?
+
+    var currentTabItemCount: Int {
+        items.filter { $0.tabId == selectedTabId }.count
+    }
 
     init(manager: ClipboardManager) {
         self.clipboardManager = manager
 
-        // 绑定 ClipboardManager 的数据到 ViewModel
         manager.$items
             .receive(on: RunLoop.main)
             .assign(to: \.items, on: self)
             .store(in: &cancellables)
+
+        tabs = tabManager.tabs
+        tabManager.$tabs
+            .receive(on: RunLoop.main)
+            .assign(to: \.tabs, on: self)
+            .store(in: &cancellables)
     }
-    
-    // 设置 ClipboardMonitor 引用（可选）
-    func setClipboardMonitor(_ monitor: ClipboardMonitor?) {
-        self.clipboardMonitor = monitor
+
+    // MARK: - Tab 操作
+
+    func addTab(name: String) {
+        let newTab = tabManager.addTab(name: name)
+        selectedTabId = newTab.id
     }
-  
-    // 点击 UI 小块复制回剪贴板
-    func copyToClipboard(_ text: String) {
+
+    func renameTab(id: String, name: String) {
+        tabManager.renameTab(id: id, name: name)
+    }
+
+    func deleteTab(id: String) {
+        for i in 0..<clipboardManager.items.count {
+            if clipboardManager.items[i].tabId == id {
+                clipboardManager.items[i].tabId = "default"
+            }
+        }
+        tabManager.deleteTab(id: id)
+        if selectedTabId == id {
+            selectedTabId = "default"
+        }
+    }
+
+    // MARK: - 条目操作
+
+    func copyToClipboard(_ item: ClipboardItem) {
         NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(text, forType: .string)
-        // 更新 changeCount，避免被监控系统再次记录
+        NSPasteboard.general.setString(item.text, forType: .string)
         clipboardManager.updateChangeCount()
-        clipboardMonitor?.updateChangeCount()
-        // 通知复制完成，可以隐藏面板
         onItemCopied?()
     }
 
-    // 可选：删除某条历史
+    func moveItem(id: UUID, toTab tabId: String) {
+        clipboardManager.moveItem(id: id, toTab: tabId)
+    }
+
     func removeItem(at index: Int) {
         clipboardManager.items.remove(at: index)
     }
-  
 
-    // 可选：清空历史
     func clearAll() {
         clipboardManager.items.removeAll()
     }
 }
-
