@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AppKit
 
 let tabBarHeight: CGFloat = 40      // tab 标签栏高度
 let infoAreaWidth: CGFloat = 60     // 右侧信息区宽度
@@ -94,7 +95,12 @@ struct FloatingClipboardPanel: View {
 
     @State private var pendingDropItemId: UUID? = nil
 
+    private func findPanelWindow() -> NSWindow? {
+        NSApplication.shared.windows.first { $0 is NSPanel }
+    }
+
     private func showNewTabAlert() {
+        guard let window = findPanelWindow() else { return }
         let alert = NSAlert()
         alert.messageText = "新建分类"
         alert.informativeText = "输入分类名称："
@@ -103,26 +109,32 @@ struct FloatingClipboardPanel: View {
         alert.accessoryView = textField
         alert.addButton(withTitle: "确定")
         alert.addButton(withTitle: "取消")
-        if alert.runModal() == .alertFirstButtonReturn {
-            let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
-            if !name.isEmpty {
-                viewModel.addTab(name: name)
+        alert.beginSheetModal(for: window) { response in
+            if response == .alertFirstButtonReturn {
+                let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
+                if !name.isEmpty {
+                    viewModel.addTab(name: name)
+                }
             }
         }
     }
 
     private func showRenameAlert(tabId: String, currentName: String) {
+        guard let window = findPanelWindow() else { return }
         let alert = NSAlert()
         alert.messageText = "重命名分类"
+        alert.informativeText = "输入新名称："
         let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 200, height: 24))
         textField.stringValue = currentName
         alert.accessoryView = textField
         alert.addButton(withTitle: "确定")
         alert.addButton(withTitle: "取消")
-        if alert.runModal() == .alertFirstButtonReturn {
-            let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
-            if !name.isEmpty {
-                viewModel.renameTab(id: tabId, name: name)
+        alert.beginSheetModal(for: window) { response in
+            if response == .alertFirstButtonReturn {
+                let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
+                if !name.isEmpty {
+                    viewModel.renameTab(id: tabId, name: name)
+                }
             }
         }
     }
@@ -142,6 +154,7 @@ struct FloatingClipboardPanel: View {
     }
 
     private func showNewTabAlertWithItem() {
+        guard let window = findPanelWindow() else { return }
         let alert = NSAlert()
         alert.messageText = "新建分类"
         alert.informativeText = "输入分类名称："
@@ -150,12 +163,15 @@ struct FloatingClipboardPanel: View {
         alert.accessoryView = textField
         alert.addButton(withTitle: "确定")
         alert.addButton(withTitle: "取消")
-        if alert.runModal() == .alertFirstButtonReturn {
-            let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
-            if !name.isEmpty {
-                viewModel.addTab(name: name)
-                if let itemId = pendingDropItemId {
-                    viewModel.moveItem(id: itemId, toTab: viewModel.selectedTabId)
+        let itemId = pendingDropItemId
+        alert.beginSheetModal(for: window) { response in
+            if response == .alertFirstButtonReturn {
+                let name = textField.stringValue.trimmingCharacters(in: .whitespaces)
+                if !name.isEmpty {
+                    viewModel.addTab(name: name)
+                    if let id = itemId {
+                        viewModel.moveItem(id: id, toTab: viewModel.selectedTabId)
+                    }
                 }
             }
         }
