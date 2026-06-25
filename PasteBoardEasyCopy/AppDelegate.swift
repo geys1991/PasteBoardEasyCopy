@@ -7,6 +7,7 @@
 
 import Cocoa
 import HotKey
+import ServiceManagement
 
 @main
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -43,21 +44,41 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   
   func setupMenuBarIcon() {
     statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    
+
     if let button = statusItem.button {
-      button.image = NSImage(named: "icon-mac-menu") // 你要准备一个 icon
+      button.image = NSImage(named: "icon-mac-menu")
       button.action = #selector(menuBarButtonClicked)
       button.target = self
     }
-    
+
     let menu = NSMenu()
+    menu.delegate = self
+
     let openItem = NSMenuItem(title: "打开剪贴板", action: #selector(togglePanel), keyEquivalent: "v")
     openItem.keyEquivalentModifierMask = [.command, .option]
     menu.addItem(openItem)
-    
+
+    menu.addItem(NSMenuItem.separator())
+
+    let launchItem = NSMenuItem(title: "开机启动", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
+    launchItem.target = self
+    menu.addItem(launchItem)
+
     menu.addItem(NSMenuItem.separator())
     menu.addItem(NSMenuItem(title: "退出", action: #selector(quitApp), keyEquivalent: "q"))
     statusItem.menu = menu
+  }
+
+  @objc func toggleLaunchAtLogin() {
+    do {
+      if SMAppService.mainApp.status == .enabled {
+        try SMAppService.mainApp.unregister()
+      } else {
+        try SMAppService.mainApp.register()
+      }
+    } catch {
+      print("Failed to toggle launch at login: \(error)")
+    }
   }
   
   @objc func menuBarButtonClicked() {
@@ -70,5 +91,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
   @objc func quitApp() {
       NSApp.terminate(nil)
+  }
+}
+
+extension AppDelegate: NSMenuDelegate {
+  func menuWillOpen(_ menu: NSMenu) {
+    if let item = menu.item(withTitle: "开机启动") {
+      item.state = SMAppService.mainApp.status == .enabled ? .on : .off
+    }
   }
 }
