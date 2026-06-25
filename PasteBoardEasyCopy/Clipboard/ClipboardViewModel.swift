@@ -66,8 +66,14 @@ final class ClipboardViewModel: ObservableObject {
     // MARK: - 条目操作
 
     func copyToClipboard(_ item: ClipboardItem) {
-        NSPasteboard.general.clearContents()
-        NSPasteboard.general.setString(item.text, forType: .string)
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        switch item.content {
+        case .text(let str):
+            pasteboard.setString(str, forType: .string)
+        case .image(let data):
+            pasteboard.setData(data, forType: .png)
+        }
         clipboardManager.updateChangeCount()
         onItemCopied?()
     }

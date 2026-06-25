@@ -8,54 +8,62 @@
 import Foundation
 import AppKit
 
+enum ClipboardContent: Equatable {
+    case text(String)
+    case image(Data)   // PNG data
+}
+
 struct ClipboardItem: Identifiable, Equatable {
     let id: UUID
-    let text: String
+    let content: ClipboardContent
     let timestamp: Date
     let appName: String
     let appBundleIdentifier: String?
     var tabId: String
 
-    // 应用图标（延迟加载）
+    var text: String? {
+        if case .text(let str) = content { return str }
+        return nil
+    }
+
+    var imageData: Data? {
+        if case .image(let data) = content { return data }
+        return nil
+    }
+
     var appIcon: NSImage? {
         guard let bundleId = appBundleIdentifier else { return nil }
         return AppIconHelper.getIcon(forBundleIdentifier: bundleId)
     }
 
-    init(text: String, timestamp: Date = Date(), appName: String, appBundleIdentifier: String?, tabId: String = "default") {
-        self.id = UUID()
-        self.text = text
+    init(id: UUID = UUID(), content: ClipboardContent, timestamp: Date = Date(), appName: String, appBundleIdentifier: String?, tabId: String = "default") {
+        self.id = id
+        self.content = content
         self.timestamp = timestamp
         self.appName = appName
         self.appBundleIdentifier = appBundleIdentifier
         self.tabId = tabId
     }
-    
+
     static func == (lhs: ClipboardItem, rhs: ClipboardItem) -> Bool {
         return lhs.id == rhs.id
     }
 }
 
-// 辅助类：获取应用图标
 class AppIconHelper {
     static func getIcon(forBundleIdentifier bundleId: String) -> NSImage? {
-        // 通过 bundle identifier 获取应用路径
         if let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleId) {
             return NSWorkspace.shared.icon(forFile: appURL.path)
         }
-        
         return nil
     }
-    
+
     static func getCurrentAppInfo() -> (name: String, bundleId: String?) {
         guard let app = NSWorkspace.shared.frontmostApplication else {
             return ("Unknown", nil)
         }
-        
         let appName = app.localizedName ?? "Unknown"
         let bundleId = app.bundleIdentifier
-        
         return (appName, bundleId)
     }
 }
-

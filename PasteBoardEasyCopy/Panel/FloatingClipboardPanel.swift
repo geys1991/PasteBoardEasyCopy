@@ -455,13 +455,24 @@ struct ClipboardItemCard: View {
             }
             .frame(height: 40)
 
-            Text(item.text)
-                .font(.system(size: 13))
-                .lineLimit(6)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .multilineTextAlignment(.leading)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+            // 内容区域：根据类型显示文本或图片
+            if case .image(let data) = item.content, let nsImage = NSImage(data: data) {
+                Image(nsImage: nsImage)
+                    .resizable()
+                    .aspectRatio(contentMode: .fill)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+            } else if case .text(let str) = item.content {
+                Text(str)
+                    .font(.system(size: 13))
+                    .lineLimit(6)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                    .multilineTextAlignment(.leading)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+            }
         }
         .frame(width: 260, height: 160)
         .background(

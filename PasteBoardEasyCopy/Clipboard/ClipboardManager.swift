@@ -12,11 +12,13 @@ class ClipboardManager: ObservableObject {
 
   private let pasteboard = NSPasteboard.general
   private var changeCount: Int
+  private let store = ClipboardStore()
 
   @Published var items: [ClipboardItem] = []
 
   init() {
     changeCount = pasteboard.changeCount
+    items = store.loadAll()
     startPolling()
   }
 
@@ -31,10 +33,19 @@ class ClipboardManager: ObservableObject {
   }
 
   private func handlePasteboardChange() {
-      if let str = pasteboard.string(forType: .string) {
-          let appInfo = AppIconHelper.getCurrentAppInfo()
+      let appInfo = AppIconHelper.getCurrentAppInfo()
+
+      if let imageData = pasteboard.data(forType: .png) ?? pasteboard.data(forType: .tiff) {
           let item = ClipboardItem(
-              text: str,
+              content: .image(imageData),
+              timestamp: Date(),
+              appName: appInfo.name,
+              appBundleIdentifier: appInfo.bundleId
+          )
+          insertNewItem(item)
+      } else if let str = pasteboard.string(forType: .string) {
+          let item = ClipboardItem(
+              content: .text(str),
               timestamp: Date(),
               appName: appInfo.name,
               appBundleIdentifier: appInfo.bundleId
@@ -44,23 +55,27 @@ class ClipboardManager: ObservableObject {
   }
 
   func insertNewItem(_ item: ClipboardItem) {
-      if items.first?.text != item.text {
-          items.insert(item, at: 0)
-      }
+      guard items.first?.content != item.content else { return }
+      items.insert(item, at: 0)
+      store.insert(item)
   }
 
   func moveItem(id: UUID, toTab tabId: String) {
       guard let index = items.firstIndex(where: { $0.id == id }) else { return }
       items[index].tabId = tabId
+      store.update(items[index])
   }
 
   func removeItem(at index: Int) {
       guard index < items.count else { return }
+      let item = items[index]
       items.remove(at: index)
+      store.delete(id: item.id)
   }
 
   func clearAll() {
       items.removeAll()
+      store.clearAll()
   }
 
   func updateChangeCount() {
