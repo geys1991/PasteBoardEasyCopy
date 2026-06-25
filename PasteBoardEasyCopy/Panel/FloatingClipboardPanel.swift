@@ -128,15 +128,14 @@ struct FloatingClipboardPanel: View {
     }
 
     private func handleNewTabDrop(providers: [NSItemProvider]) {
-        for provider in providers {
-            provider.loadItem(forTypeIdentifier: "public.utf8-plain-text", options: nil) { data, _ in
-                if let data = data as? Data,
-                   let uuidString = String(data: data, encoding: .utf8),
-                   let uuid = UUID(uuidString: uuidString) {
-                    DispatchQueue.main.async {
-                        pendingDropItemId = uuid
-                        showNewTabAlertWithItem()
-                    }
+        guard let provider = providers.first else { return }
+        provider.loadItem(forTypeIdentifier: "public.utf8-plain-text", options: nil) { data, _ in
+            if let data = data as? Data,
+               let uuidString = String(data: data, encoding: .utf8),
+               let uuid = UUID(uuidString: uuidString) {
+                DispatchQueue.main.async {
+                    pendingDropItemId = uuid
+                    showNewTabAlertWithItem()
                 }
             }
         }

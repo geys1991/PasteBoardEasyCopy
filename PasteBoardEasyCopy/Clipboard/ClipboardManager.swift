@@ -54,6 +54,15 @@ class ClipboardManager: ObservableObject {
       items[index].tabId = tabId
   }
 
+  func removeItem(at index: Int) {
+      guard index < items.count else { return }
+      items.remove(at: index)
+  }
+
+  func clearAll() {
+      items.removeAll()
+  }
+
   func updateChangeCount() {
       changeCount = pasteboard.changeCount
   }

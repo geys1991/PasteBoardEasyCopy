@@ -77,10 +77,10 @@ final class ClipboardViewModel: ObservableObject {
     }
 
     func removeItem(at index: Int) {
-        clipboardManager.items.remove(at: index)
+        clipboardManager.removeItem(at: index)
     }
 
     func clearAll() {
-        clipboardManager.items.removeAll()
+        clipboardManager.clearAll()
     }
 }
