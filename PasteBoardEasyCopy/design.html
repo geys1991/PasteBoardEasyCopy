@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clipboard Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "background": "#faf9fe",
+                        "tertiary-fixed-dim": "#ffb595",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7c2e00",
+                        "on-secondary-fixed-variant": "#26467d",
+                        "inverse-on-surface": "#f1f0f5",
+                        "tertiary-fixed": "#ffdbcc",
+                        "secondary-fixed-dim": "#adc6ff",
+                        "surface-container-low": "#f4f3f8",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#faf9fe",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-tint": "#005bc1",
+                        "tertiary-container": "#c64f00",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-surface-variant": "#414755",
+                        "primary": "#0058bc",
+                        "secondary": "#405e96",
+                        "surface": "#faf9fe",
+                        "outline-variant": "#c1c6d7",
+                        "on-secondary-container": "#2d4c83",
+                        "inverse-primary": "#adc6ff",
+                        "on-primary-fixed-variant": "#004493",
+                        "on-primary-fixed": "#001a41",
+                        "tertiary": "#9e3d00",
+                        "primary-container": "#0070eb",
+                        "outline": "#717786",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e3e2e7",
+                        "secondary-container": "#a1befd",
+                        "on-secondary-fixed": "#001a41",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1b1f",
+                        "surface-dim": "#dad9df",
+                        "surface-container": "#eeedf3",
+                        "on-primary-container": "#fefcff",
+                        "surface-container-high": "#e9e7ed",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d8e2ff",
+                        "inverse-surface": "#2f3034",
+                        "primary-fixed": "#d8e2ff",
+                        "on-tertiary-container": "#fffbff",
+                        "error-container": "#ffdad6",
+                        "on-background": "#1a1b1f",
+                        "primary-fixed-dim": "#adc6ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>body {
+    font-family: "Inter", sans-serif;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDJtsWlexCmAIeZexvikMVUGgF95iy0bq20OPT_M400Zd0xMjNQI1ak-lmQPDYHjFMSQj_Y1X7KvbMpQhPy83NHwfteUlA0tw5oM8ApL1yBcFYYu-5OMBQ4vFk0R9t7ul2Qk_-JuzdtexnFnzFtiNaaBQ4n_-zBHZFx75JZ-bmdby_1vToleDhGJc7HBFq3tOVbwEvaOj7ByvwoaUpkMIzVCKo7oOYaQeeb5eFTq8msY1kcIEYjQbSEQ7o25MnUEpzatBxblxFd2mU);
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 24px
+    }
+.glass-panel {
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%)
+    }
+.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.no-scrollbar::-webkit-scrollbar {
+    display: none
+    }
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none
+    }</style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Floating Mac Clipboard Assistant -->
+<main class="glass-panel bg-white/70 dark:bg-slate-900/70 w-[95%] max-w-6xl h-80 rounded-2xl flex shadow-2xl overflow-hidden border border-white/20 animate-in fade-in slide-in-from-bottom-8 duration-700">
+<!-- SideNavBar - Predicted Component -->
+<aside class="w-20 md:w-56 h-full flex flex-col py-6 px-4 bg-slate-50/40 dark:bg-slate-950/40 border-r border-slate-200/10">
+<div class="mb-8 flex items-center space-x-3 px-2">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary-container flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-white text-lg">content_paste</span>
+</div>
+<div class="hidden md:block">
+<h1 class="text-sm font-bold tracking-tight text-on-surface">Clipboard</h1>
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-widest">Manager</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- History (Active) -->
+<button class="w-full flex items-center space-x-3 bg-blue-600/10 text-blue-600 dark:text-blue-400 rounded-xl p-3 active:opacity-70 transition-all">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="hidden md:block text-xs font-bold tracking-wide uppercase">History</span>
+</button>
+<!-- Favorites -->
+<button class="w-full flex items-center space-x-3 text-slate-400 dark:text-slate-500 p-3 hover:text-slate-900 dark:hover:text-slate-100 active:opacity-70 transition-all">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="hidden md:block text-xs font-bold tracking-wide uppercase">Favorites</span>
+</button>
+<!-- Snippets -->
+<button class="w-full flex items-center space-x-3 text-slate-400 dark:text-slate-500 p-3 hover:text-slate-900 dark:hover:text-slate-100 active:opacity-70 transition-all">
+<span class="material-symbols-outlined" data-icon="sticky_note_2">sticky_note_2</span>
+<span class="hidden md:block text-xs font-bold tracking-wide uppercase">Snippets</span>
+</button>
+<div class="my-6 border-t border-slate-200/10"></div>
+<!-- Labels -->
+<div class="px-3 mb-2 hidden md:block">
+<span class="text-[10px] text-on-surface-variant/50 font-bold tracking-widest uppercase">Labels</span>
+</div>
+<button class="w-full flex items-center space-x-3 text-slate-400 dark:text-slate-500 p-3 hover:text-slate-900 dark:hover:text-slate-100 active:opacity-70 transition-all">
+<span class="material-symbols-outlined text-tertiary" data-icon="label">label</span>
+<span class="hidden md:block text-xs font-bold tracking-wide uppercase">Work</span>
+</button>
+<button class="w-full flex items-center space-x-3 text-slate-400 dark:text-slate-500 p-3 hover:text-slate-900 dark:hover:text-slate-100 active:opacity-70 transition-all">
+<span class="material-symbols-outlined text-secondary" data-icon="label">label</span>
+<span class="hidden md:block text-xs font-bold tracking-wide uppercase">Personal</span>
+</button>
+</nav>
+<div class="mt-auto">
+<button class="w-full flex items-center space-x-3 text-slate-400 dark:text-slate-500 p-3 hover:text-slate-900 dark:hover:text-slate-100 active:opacity-70 transition-all">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="hidden md:block text-xs font-bold tracking-wide uppercase">Settings</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace -->
+<section class="flex-1 flex flex-col min-w-0">
+<!-- Top Header Area -->
+<header class="flex items-center justify-between px-8 pt-6 pb-2">
+<div class="flex items-center space-x-4">
+<h2 class="text-xl font-extrabold tracking-tight text-on-surface">Recent Copies</h2>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-[10px] font-bold text-on-surface-variant">128 ITEMS</span>
+</div>
+<div class="flex items-center space-x-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-high border-none rounded-full pl-9 pr-4 py-1.5 text-xs focus:ring-2 focus:ring-primary/30 w-48 md:w-64" placeholder="Search snippets..." type="text"/>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</header>
+<!-- Horizontal Scrolling List -->
+<div class="flex-1 overflow-x-auto overflow-y-hidden no-scrollbar px-8 py-4 flex space-x-5">
+<!-- Clipboard Card 1 -->
+<div class="flex-none w-64 h-full bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 p-4 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col relative">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded bg-blue-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-blue-600 text-sm">language</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Chrome</span>
+</div>
+<span class="text-[10px] text-on-surface-variant/60">2m ago</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm text-on-surface line-clamp-4 leading-relaxed font-medium">
+                            https://www.designsystem.guide/principles-of-modern-ui-design-and-mac-os-aesthetics
+                        </p>
+</div>
+<div class="mt-4 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="flex space-x-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">star</span>
+</button>
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">share</span>
+</button>
+</div>
+<span class="text-[10px] font-bold text-primary">COPY</span>
+</div>
+</div>
+<!-- Clipboard Card 2 -->
+<div class="flex-none w-64 h-full bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 p-4 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col relative">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded bg-purple-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-purple-600 text-sm">terminal</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">VS Code</span>
+</div>
+<span class="text-[10px] text-on-surface-variant/60">15m ago</span>
+</div>
+<div class="flex-1 overflow-hidden bg-slate-900 rounded-lg p-3">
+<code class="text-[11px] text-slate-300 font-mono leading-tight">
+                            const config = {<br/>
+                              theme: 'dark',<br/>
+                              blur: 24,<br/>
+                              saturate: 180<br/>
+                            };
+                        </code>
+</div>
+<div class="mt-4 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="flex space-x-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">star</span>
+</button>
+</div>
+<span class="text-[10px] font-bold text-primary">COPY</span>
+</div>
+</div>
+<!-- Clipboard Card 3 (Image Preview) -->
+<div class="flex-none w-64 h-full bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 p-4 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col relative">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded bg-orange-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-orange-600 text-sm">image</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Figma</span>
+</div>
+<span class="text-[10px] text-on-surface-variant/60">42m ago</span>
+</div>
+<div class="flex-1 overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover" data-alt="Abstract gradient design graphic with purple and pink" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhv1hDCu2x30N-G8jqifaZME-eCGNR_tW_pcd5u5QbAgulzFbiYrwHefE3AgBzx7lbODEj6u9yPPFK0JYjHySdvT-ULv2g4SMcjovYY-9QBkL4Hwqhz2G1TgJWoNMEJXwLuwYeMnY9aU0KqL7YgehdeeLZcRXFXYTQX0NxmlQ9QOj8NH9bqS2R2PuXgRZzKANx4jG8JFw_ynkZzdpZzOyemRYFPG9V-pdwCOcCeIJX5w8UCBFtija8RXMuLJjW09qIIQ84eIK0FPY"/>
+</div>
+<div class="mt-4 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="flex space-x-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-xs">star</span>
+</button>
+</div>
+<span class="text-[10px] font-bold text-primary">COPY</span>
+</div>
+</div>
+<!-- Clipboard Card 4 -->
+<div class="flex-none w-64 h-full bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/10 p-4 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col relative">
+<div class="flex items-start justify-between mb-3">
+<div class="flex items-center space-x-2">
+<div class="w-6 h-6 rounded bg-green-500/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-green-600 text-sm">chat</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">Slack</span>
+</div>
+<span class="text-[10px] text-on-surface-variant/60">1h ago</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm text-on-surface line-clamp-4 leading-relaxed italic">
+                            "Hey Team, just wanted to confirm the deadline for the v2.0 launch has been pushed to next Friday."
+                        </p>
+</div>
+<div class="mt-4 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="flex space-x-1">
+<button class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+</button>
+</div>
+<span class="text-[10px] font-bold text-primary">COPY</span>
+</div>
+</div>
+<!-- Empty State/Add Button -->
+<div class="flex-none w-32 h-full flex flex-col items-center justify-center border-2 border-dashed border-outline-variant/30 rounded-2xl hover:bg-surface-container-high/30 transition-all cursor-pointer group">
+<span class="material-symbols-outlined text-on-surface-variant/30 group-hover:text-primary transition-colors text-3xl">add</span>
+<span class="mt-2 text-[10px] font-bold text-on-surface-variant/40 group-hover:text-primary uppercase tracking-widest">New</span>
+</div>
+</div>
+<!-- Bottom Status/Quick Tips -->
+<footer class="px-8 py-3 bg-surface-container-low/50 flex items-center justify-between">
+<div class="flex items-center space-x-6">
+<div class="flex items-center space-x-2">
+<span class="text-[10px] bg-on-surface-variant/10 px-1.5 py-0.5 rounded font-mono text-on-surface-variant">⌘V</span>
+<span class="text-[10px] font-medium text-on-surface-variant">to paste last item</span>
+</div>
+<div class="flex items-center space-x-2">
+<span class="text-[10px] bg-on-surface-variant/10 px-1.5 py-0.5 rounded font-mono text-on-surface-variant">Space</span>
+<span class="text-[10px] font-medium text-on-surface-variant">to preview</span>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="text-[10px] font-bold text-green-500 flex items-center">
+<span class="w-1.5 h-1.5 rounded-full bg-green-500 mr-2"></span>
+                        SYNCED TO CLOUD
+                    </span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">cloud_done</span>
+</div>
+</footer>
+</section>
+</main>
+</body></html>

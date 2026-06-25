@@ -330,7 +330,8 @@ struct SidebarRow: View {
             }
         }
         .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
+        .contentShape(Rectangle())
         .background(
             RoundedRectangle(cornerRadius: 8)
                 .fill(isSelected
@@ -400,67 +401,105 @@ struct SidebarActionRow: View {
     }
 }
 
+// MARK: - 搜索框（原生 NSTextField，支持 non-activating panel）
+
+struct SearchTextField: NSViewRepresentable {
+    @Binding var text: String
+    var placeholder: String = "搜索..."
+
+    func makeNSView(context: Context) -> NSTextField {
+        let field = NSTextField()
+        field.placeholderString = placeholder
+        field.font = .systemFont(ofSize: 12)
+        field.isBordered = false
+        field.backgroundColor = .clear
+        field.focusRingType = .none
+        field.delegate = context.coordinator
+        return field
+    }
+
+    func updateNSView(_ nsView: NSTextField, context: Context) {
+        if nsView.stringValue != text {
+            nsView.stringValue = text
+        }
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(self)
+    }
+
+    class Coordinator: NSObject, NSTextFieldDelegate {
+        var parent: SearchTextField
+        init(_ parent: SearchTextField) { self.parent = parent }
+
+        func controlTextDidChange(_ obj: Notification) {
+            if let field = obj.object as? NSTextField {
+                parent.text = field.stringValue
+            }
+        }
+    }
+}
+
 // MARK: - 标题栏（搜索 + 类型筛选）
 
 struct PanelHeader: View {
-    @Binding var searchText: String
-    @Binding var contentTypeFilter: ContentTypeFilter
-    let count: Int
-    let onFilterChange: () -> Void
+  @Binding var searchText: String
+  @Binding var contentTypeFilter: ContentTypeFilter
+  let count: Int
+  let onFilterChange: () -> Void
 
-    var body: some View {
-        HStack(spacing: 12) {
-            // 搜索框
-            HStack(spacing: 6) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundColor(.secondary)
-                    .font(.system(size: 11))
-                TextField("搜索...", text: $searchText)
-                    .textFieldStyle(.plain)
-                    .font(.system(size: 12))
-            }
+  var body: some View {
+    HStack(spacing: 12) {
+      // 搜索框
+      HStack(spacing: 6) {
+        Image(systemName: "magnifyingglass")
+          .foregroundColor(.secondary)
+          .font(.system(size: 11))
+        SearchTextField(text: $searchText)
+          .frame(height: 20)
+      }
+      .padding(.horizontal, 10)
+      .padding(.vertical, 5)
+      .background(
+        RoundedRectangle(cornerRadius: 6)
+          .fill(Color.primary.opacity(0.06))
+      )
+
+      // 类型筛选
+      ForEach(ContentTypeFilter.allCases, id: \.self) { filter in
+        Button(action: {
+          contentTypeFilter = filter
+          onFilterChange()
+        }) {
+          Text(filter.label)
+            .font(.system(size: 10, weight: contentTypeFilter == filter ? .semibold : .regular))
+            .foregroundColor(contentTypeFilter == filter ? .white : .secondary)
             .padding(.horizontal, 10)
-            .padding(.vertical, 5)
+            .padding(.vertical, 4)
             .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(Color.primary.opacity(0.06))
+              RoundedRectangle(cornerRadius: 5)
+                .fill(contentTypeFilter == filter ? Color.accentColor : Color.clear)
             )
-
-            // 类型筛选
-            ForEach(ContentTypeFilter.allCases, id: \.self) { filter in
-                Button(action: {
-                    contentTypeFilter = filter
-                    onFilterChange()
-                }) {
-                    Text(filter.label)
-                        .font(.system(size: 10, weight: contentTypeFilter == filter ? .semibold : .regular))
-                        .foregroundColor(contentTypeFilter == filter ? .white : .secondary)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(
-                            RoundedRectangle(cornerRadius: 5)
-                                .fill(contentTypeFilter == filter ? Color.accentColor : Color.clear)
-                        )
-                }
-                .buttonStyle(.plain)
-            }
-
-            Spacer()
-
-            // 条目数
-            Text("\(count) ITEMS")
-                .font(.system(size: 9, weight: .bold))
-                .foregroundColor(.secondary)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(
-                    RoundedRectangle(cornerRadius: 4)
-                        .fill(Color.secondary.opacity(0.12))
-                )
         }
-        .padding(.horizontal, 20)
-        .frame(height: headerHeight)
+        .buttonStyle(.plain)
+      }
+
+      Spacer()
+
+      // 条目数
+      Text("\(count) ITEMS")
+        .font(.system(size: 9, weight: .bold))
+        .foregroundColor(.secondary)
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
+        .background(
+          RoundedRectangle(cornerRadius: 4)
+            .fill(Color.secondary.opacity(0.12))
+        )
     }
+    .padding(.horizontal, 20)
+    .frame(height: headerHeight)
+  }
 }
 
 // MARK: - 底部栏
