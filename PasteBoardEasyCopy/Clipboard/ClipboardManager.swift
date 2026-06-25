@@ -9,44 +9,53 @@ import Foundation
 import AppKit
 
 class ClipboardManager: ObservableObject {
-  
+
   private let pasteboard = NSPasteboard.general
   private var changeCount: Int
-  
-  var onNewCopy: ((String) -> Void)?
-  
-  @Published var items: [String] = []  
-  
+
+  @Published var items: [ClipboardItem] = []
+
   init() {
     changeCount = pasteboard.changeCount
     startPolling()
   }
-  
+
   private func startPolling() {
-    Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { _ in
+    Timer.scheduledTimer(withTimeInterval: 0.3, repeats: true) { [weak self] _ in
+      guard let self = self else { return }
       if self.pasteboard.changeCount != self.changeCount {
         self.changeCount = self.pasteboard.changeCount
         self.handlePasteboardChange()
       }
     }
   }
-  
+
   private func handlePasteboardChange() {
       if let str = pasteboard.string(forType: .string) {
-          onNewCopy?(str)
+          let appInfo = AppIconHelper.getCurrentAppInfo()
+          let item = ClipboardItem(
+              text: str,
+              timestamp: Date(),
+              appName: appInfo.name,
+              appBundleIdentifier: appInfo.bundleId
+          )
+          insertNewItem(item)
       }
   }
-  
 
-  func insertNewItem(_ text: String) {
-      if items.first != text {              // 去重
-          items.insert(text, at: 0)
+  func insertNewItem(_ item: ClipboardItem) {
+      if items.first?.text != item.text {
+          items.insert(item, at: 0)
       }
   }
-  
-  // 更新 changeCount，用于标记程序主动复制的内容，避免被监控再次记录
+
+  func moveItem(id: UUID, toTab tabId: String) {
+      guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+      items[index].tabId = tabId
+  }
+
   func updateChangeCount() {
       changeCount = pasteboard.changeCount
   }
-  
+
 }
