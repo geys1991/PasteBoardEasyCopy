@@ -8,9 +8,61 @@
 import SwiftUI
 import AppKit
 
+// MARK: - 类型筛选
+
+enum ContentTypeFilter: CaseIterable {
+    case all
+    case text
+    case image
+
+    var label: String {
+        switch self {
+        case .all: return "全部"
+        case .text: return "文本"
+        case .image: return "图片"
+        }
+    }
+}
+
+// MARK: - 主面板
+
 struct FloatingClipboardPanel: View {
     @ObservedObject var viewModel: ClipboardViewModel
+
+    // 搜索 & 筛选
+    @State private var searchText: String = ""
+    @State private var contentTypeFilter: ContentTypeFilter = .all
+
+    // 键盘导航
+    @State private var focusedIndex: Int = 0
+
+    // 拖拽新建
     @State private var pendingDropItemId: UUID? = nil
+
+    private var filteredItems: [ClipboardItem] {
+        var items = viewModel.items.filter { $0.tabId == viewModel.selectedTabId }
+
+        switch contentTypeFilter {
+        case .text:
+            items = items.filter { if case .text = $0.content { return true }; return false }
+        case .image:
+            items = items.filter { if case .image = $0.content { return true }; return false }
+        case .all:
+            break
+        }
+
+        if !searchText.isEmpty {
+            let query = searchText.lowercased()
+            items = items.filter { item in
+                if case .text(let str) = item.content {
+                    return str.lowercased().contains(query)
+                }
+                return item.appName.lowercased().contains(query)
+            }
+        }
+
+        return items
+    }
 
     var body: some View {
         HStack(spacing: 0) {
@@ -22,23 +74,39 @@ struct FloatingClipboardPanel: View {
 
             // 右侧：主区域
             VStack(spacing: 0) {
-                // 标题栏
-                PanelHeader(count: viewModel.currentTabItemCount)
+                // 标题栏：搜索 + 类型筛选
+                PanelHeader(
+                    searchText: $searchText,
+                    contentTypeFilter: $contentTypeFilter,
+                    count: filteredItems.count,
+                    onFilterChange: { focusedIndex = 0 }
+                )
 
                 // 内容区
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        ForEach(viewModel.items.filter { $0.tabId == viewModel.selectedTabId }) { item in
-                            ClipboardItemCard(item: item) {
-                                viewModel.copyToClipboard(item)
+                ScrollViewReader { scrollProxy in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 12) {
+                            ForEach(Array(filteredItems.enumerated()), id: \.element.id) { index, item in
+                                ClipboardItemCard(
+                                    item: item,
+                                    isFocused: index == focusedIndex
+                                ) {
+                                    viewModel.copyToClipboard(item)
+                                }
+                                .id(index)
                             }
                         }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
+                    .frame(height: contentHeight)
+                    .onChange(of: focusedIndex) { newIndex in
+                        withAnimation {
+                            scrollProxy.scrollTo(newIndex, anchor: .center)
+                        }
+                    }
                 }
-                .frame(height: contentHeight)
 
                 // 底部栏
                 PanelFooter()
@@ -48,6 +116,31 @@ struct FloatingClipboardPanel: View {
         .background(BlurView(material: .sidebar, blendingMode: .behindWindow))
         .cornerRadius(20)
         .shadow(color: Color.black.opacity(0.2), radius: 20, x: 0, y: -4)
+        .onKeyPress { press in
+            handleKeyPress(press)
+        }
+    }
+
+    // MARK: - Keyboard
+
+    private func handleKeyPress(_ press: KeyPress) -> KeyPress.Result {
+        switch press.key {
+        case .leftArrow:
+            focusedIndex = max(0, focusedIndex - 1)
+            return .handled
+        case .rightArrow:
+            focusedIndex = min(filteredItems.count - 1, focusedIndex + 1)
+            return .handled
+        case .return:
+            guard focusedIndex < filteredItems.count else { return .handled }
+            viewModel.copyToClipboard(filteredItems[focusedIndex])
+            return .handled
+        case .escape:
+            NSApplication.shared.windows.first { $0 is NSPanel }?.orderOut(nil)
+            return .handled
+        default:
+            return .ignored
+        }
     }
 
     // MARK: - Alert Helpers
@@ -146,17 +239,14 @@ struct SidebarView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // 顶部：App 图标 + 标题
             HStack(spacing: 8) {
                 Image(systemName: "doc.on.clipboard")
                     .font(.system(size: 14, weight: .medium))
                     .foregroundColor(.accentColor)
                     .frame(width: 24, height: 24)
-
                 Text("Clipboard")
                     .font(.system(size: 12, weight: .bold))
                     .foregroundColor(.primary)
-
                 Spacer()
             }
             .padding(.horizontal, 16)
@@ -166,7 +256,6 @@ struct SidebarView: View {
             Divider()
                 .padding(.horizontal, 12)
 
-            // 中间：Tab 列表
             ScrollView(.vertical, showsIndicators: false) {
                 VStack(spacing: 2) {
                     ForEach(viewModel.tabs) { tab in
@@ -190,7 +279,6 @@ struct SidebarView: View {
             Divider()
                 .padding(.horizontal, 12)
 
-            // 底部：新建 + 设置
             VStack(spacing: 4) {
                 SidebarActionRow(
                     icon: "plus",
@@ -198,7 +286,6 @@ struct SidebarView: View {
                     onTap: onNewTab,
                     onDrop: onNewTabDrop
                 )
-
                 SidebarActionRow(
                     icon: "gearshape",
                     label: "设置",
@@ -210,9 +297,7 @@ struct SidebarView: View {
             .padding(.vertical, 8)
         }
         .frame(width: sidebarWidth)
-        .background(
-            Color.white.opacity(0.3)
-        )
+        .background(Color.white.opacity(0.3))
     }
 }
 
@@ -232,15 +317,12 @@ struct SidebarRow: View {
             Circle()
                 .fill(isSelected ? Color.accentColor : Color.secondary.opacity(0.4))
                 .frame(width: 6, height: 6)
-
             Text(name)
                 .font(.system(size: 12, weight: isSelected ? .semibold : .regular))
                 .foregroundColor(isSelected ? .primary : .secondary)
                 .lineLimit(1)
                 .truncationMode(.tail)
-
             Spacer()
-
             if isSelected {
                 Text("\(Image(systemName: "chevron.right"))")
                     .font(.system(size: 10, weight: .semibold))
@@ -298,11 +380,9 @@ struct SidebarActionRow: View {
                 .frame(width: 16, height: 16)
                 .font(.system(size: 11))
                 .foregroundColor(.secondary)
-
             Text(label)
                 .font(.system(size: 11))
                 .foregroundColor(.secondary)
-
             Spacer()
         }
         .padding(.horizontal, 12)
@@ -320,17 +400,54 @@ struct SidebarActionRow: View {
     }
 }
 
-// MARK: - 标题栏
+// MARK: - 标题栏（搜索 + 类型筛选）
 
 struct PanelHeader: View {
+    @Binding var searchText: String
+    @Binding var contentTypeFilter: ContentTypeFilter
     let count: Int
+    let onFilterChange: () -> Void
 
     var body: some View {
-        HStack {
-            Text("Recent Copies")
-                .font(.system(size: 15, weight: .bold))
-                .foregroundColor(.primary)
+        HStack(spacing: 12) {
+            // 搜索框
+            HStack(spacing: 6) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundColor(.secondary)
+                    .font(.system(size: 11))
+                TextField("搜索...", text: $searchText)
+                    .textFieldStyle(.plain)
+                    .font(.system(size: 12))
+            }
+            .padding(.horizontal, 10)
+            .padding(.vertical, 5)
+            .background(
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color.primary.opacity(0.06))
+            )
 
+            // 类型筛选
+            ForEach(ContentTypeFilter.allCases, id: \.self) { filter in
+                Button(action: {
+                    contentTypeFilter = filter
+                    onFilterChange()
+                }) {
+                    Text(filter.label)
+                        .font(.system(size: 10, weight: contentTypeFilter == filter ? .semibold : .regular))
+                        .foregroundColor(contentTypeFilter == filter ? .white : .secondary)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 4)
+                        .background(
+                            RoundedRectangle(cornerRadius: 5)
+                                .fill(contentTypeFilter == filter ? Color.accentColor : Color.clear)
+                        )
+                }
+                .buttonStyle(.plain)
+            }
+
+            Spacer()
+
+            // 条目数
             Text("\(count) ITEMS")
                 .font(.system(size: 9, weight: .bold))
                 .foregroundColor(.secondary)
@@ -340,8 +457,6 @@ struct PanelHeader: View {
                     RoundedRectangle(cornerRadius: 4)
                         .fill(Color.secondary.opacity(0.12))
                 )
-
-            Spacer()
         }
         .padding(.horizontal, 20)
         .frame(height: headerHeight)
@@ -367,9 +482,8 @@ struct PanelFooter: View {
                     .font(.system(size: 10))
                     .foregroundColor(.secondary)
             }
-
             HStack(spacing: 6) {
-                Text("␣")
+                Text("← →")
                     .font(.system(size: 9, weight: .medium, design: .monospaced))
                     .foregroundColor(.secondary)
                     .padding(.horizontal, 5)
@@ -378,11 +492,10 @@ struct PanelFooter: View {
                         RoundedRectangle(cornerRadius: 3)
                             .fill(Color.secondary.opacity(0.1))
                     )
-                Text("预览")
+                Text("选择  ↵粘贴")
                     .font(.system(size: 10))
                     .foregroundColor(.secondary)
             }
-
             Spacer()
         }
         .padding(.horizontal, 20)
@@ -391,10 +504,11 @@ struct PanelFooter: View {
     }
 }
 
-// MARK: - 卡片（不变）
+// MARK: - 卡片
 
 struct ClipboardItemCard: View {
     let item: ClipboardItem
+    var isFocused: Bool = false
     let onTap: () -> Void
     @State private var isHovering = false
     @State private var isSelected = false
@@ -403,15 +517,12 @@ struct ClipboardItemCard: View {
         let formatter = DateFormatter()
         let now = Date()
         let timeInterval = now.timeIntervalSince(item.timestamp)
-
         if timeInterval < 60 {
             return "刚刚"
         } else if timeInterval < 3600 {
-            let minutes = Int(timeInterval / 60)
-            return "\(minutes)分钟前"
+            return "\(Int(timeInterval / 60))分钟前"
         } else if timeInterval < 86400 {
-            let hours = Int(timeInterval / 3600)
-            return "\(hours)小时前"
+            return "\(Int(timeInterval / 3600))小时前"
         } else {
             formatter.dateFormat = "MM-dd HH:mm"
             return formatter.string(from: item.timestamp)
@@ -433,14 +544,11 @@ struct ClipboardItemCard: View {
                             .frame(width: 20, height: 20)
                             .foregroundColor(.gray)
                     }
-
                     Text(item.appName)
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                         .lineLimit(1)
-
                     Spacer()
-
                     Text(timeString)
                         .font(.system(size: 10))
                         .foregroundColor(.secondary)
@@ -448,14 +556,12 @@ struct ClipboardItemCard: View {
                 .frame(height: 28)
                 .padding(.horizontal, 12)
                 .padding(.top, 12)
-
                 Divider()
                     .padding(.horizontal, 12)
                     .padding(.top, 8)
             }
             .frame(height: 40)
 
-            // 内容区域：根据类型显示文本或图片
             if case .image(let data) = item.content, let nsImage = NSImage(data: data) {
                 Image(nsImage: nsImage)
                     .resizable()
@@ -479,7 +585,7 @@ struct ClipboardItemCard: View {
             Group {
                 if isSelected {
                     Color(white: 0.91)
-                } else if isHovering {
+                } else if isHovering || isFocused {
                     Color(white: 0.96)
                 } else {
                     Color(white: 0.99)
@@ -487,6 +593,10 @@ struct ClipboardItemCard: View {
             }
         )
         .cornerRadius(8)
+        .overlay(
+            RoundedRectangle(cornerRadius: 8)
+                .stroke(isFocused ? Color.accentColor : Color.clear, lineWidth: 2)
+        )
         .shadow(
             color: isHovering ? Color.black.opacity(0.15) : Color.black.opacity(0.08),
             radius: isHovering ? 2 : 1,
