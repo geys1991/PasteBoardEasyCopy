@@ -89,10 +89,10 @@ struct FloatingClipboardPanel: View {
                             ForEach(Array(filteredItems.enumerated()), id: \.element.id) { index, item in
                                 ClipboardItemCard(
                                     item: item,
-                                    isFocused: index == focusedIndex
-                                ) {
-                                    viewModel.copyToClipboard(item)
-                                }
+                                    isFocused: index == focusedIndex,
+                                    onTap: { viewModel.copyToClipboard(item) },
+                                    onNote: { showNoteAlert(for: item) }
+                                )
                                 .id(index)
                             }
                         }
@@ -136,10 +136,31 @@ struct FloatingClipboardPanel: View {
             viewModel.copyToClipboard(filteredItems[focusedIndex])
             return .handled
         case .escape:
-            NSApplication.shared.windows.first { $0 is NSPanel }?.orderOut(nil)
+            findPanelWindow()?.orderOut(nil)
             return .handled
         default:
             return .ignored
+        }
+    }
+
+    // MARK: - Note
+
+    private func showNoteAlert(for item: ClipboardItem) {
+        guard let window = findPanelWindow() else { return }
+        let alert = NSAlert()
+        alert.messageText = "编辑备注"
+        alert.informativeText = "为这条记录添加备注："
+        let textField = NSTextField(frame: NSRect(x: 0, y: 0, width: 260, height: 24))
+        textField.placeholderString = "例如：张三的手机号"
+        textField.stringValue = item.note ?? ""
+        alert.accessoryView = textField
+        alert.addButton(withTitle: "保存")
+        alert.addButton(withTitle: "取消")
+        alert.beginSheetModal(for: window) { response in
+            if response == .alertFirstButtonReturn {
+                let note = textField.stringValue.trimmingCharacters(in: .whitespaces)
+                viewModel.setNote(id: item.id, note: note.isEmpty ? nil : note)
+            }
         }
     }
 
@@ -549,6 +570,7 @@ struct ClipboardItemCard: View {
     let item: ClipboardItem
     var isFocused: Bool = false
     let onTap: () -> Void
+    var onNote: (() -> Void)? = nil
     @State private var isHovering = false
     @State private var isSelected = false
 
@@ -587,6 +609,20 @@ struct ClipboardItemCard: View {
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                         .lineLimit(1)
+
+                    if let note = item.note, !note.isEmpty {
+                        Text(note)
+                            .font(.system(size: 10))
+                            .foregroundColor(.accentColor)
+                            .lineLimit(1)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 1)
+                            .background(
+                                RoundedRectangle(cornerRadius: 3)
+                                    .fill(Color.accentColor.opacity(0.1))
+                            )
+                    }
+
                     Spacer()
                     Text(timeString)
                         .font(.system(size: 10))
@@ -649,6 +685,11 @@ struct ClipboardItemCard: View {
         }
         .onDrag {
             NSItemProvider(object: item.id.uuidString as NSString)
+        }
+        .contextMenu {
+            if let _ = onNote {
+                Button("备注...") { onNote?() }
+            }
         }
         .onTapGesture {
             isSelected = true

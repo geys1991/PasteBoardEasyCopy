@@ -10,7 +10,7 @@ import AppKit
 
 enum ClipboardContent: Equatable {
     case text(String)
-    case image(Data)   // PNG data
+    case image(Data)
 }
 
 struct ClipboardItem: Identifiable, Equatable {
@@ -20,6 +20,7 @@ struct ClipboardItem: Identifiable, Equatable {
     let appName: String
     let appBundleIdentifier: String?
     var tabId: String
+    var note: String?
 
     var text: String? {
         if case .text(let str) = content { return str }
@@ -36,13 +37,14 @@ struct ClipboardItem: Identifiable, Equatable {
         return AppIconHelper.getIcon(forBundleIdentifier: bundleId)
     }
 
-    init(id: UUID = UUID(), content: ClipboardContent, timestamp: Date = Date(), appName: String, appBundleIdentifier: String?, tabId: String = "default") {
+    init(id: UUID = UUID(), content: ClipboardContent, timestamp: Date = Date(), appName: String, appBundleIdentifier: String?, tabId: String = "default", note: String? = nil) {
         self.id = id
         self.content = content
         self.timestamp = timestamp
         self.appName = appName
         self.appBundleIdentifier = appBundleIdentifier
         self.tabId = tabId
+        self.note = note
     }
 
     static func == (lhs: ClipboardItem, rhs: ClipboardItem) -> Bool {

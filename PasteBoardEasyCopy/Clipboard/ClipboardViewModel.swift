@@ -82,6 +82,10 @@ final class ClipboardViewModel: ObservableObject {
         clipboardManager.moveItem(id: id, toTab: tabId)
     }
 
+    func setNote(id: UUID, note: String?) {
+        clipboardManager.setNote(id: id, note: note)
+    }
+
     func removeItem(at index: Int) {
         clipboardManager.removeItem(at: index)
     }

@@ -16,6 +16,10 @@ let contentHeight: CGFloat = 280      // 内容区域高度
 let footerHeight: CGFloat = 32        // 底部栏高度
 let panelHeight: CGFloat = headerHeight + contentHeight + footerHeight  // 总高度 360
 
+// NSPanel 子类：允许成为 key window，支持文本输入
+class FloatingPanel: NSPanel {
+    override var canBecomeKey: Bool { true }
+}
 
 class FloatingPanelController: NSWindowController {
 
@@ -28,7 +32,7 @@ class FloatingPanelController: NSWindowController {
     let screenFrame = NSScreen.main?.visibleFrame ?? NSRect(x: 0, y: 0, width: 800, height: 600)
     let panelWidth = screenFrame.width * 0.8
 
-    let panel = NSPanel(
+    let panel = FloatingPanel(
       contentRect: NSRect(x: screenFrame.minX, y: screenFrame.minY, width: panelWidth, height: panelHeight),
       styleMask: [.nonactivatingPanel, .fullSizeContentView, .borderless],
       backing: .buffered,

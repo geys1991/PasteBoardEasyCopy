@@ -24,6 +24,7 @@ class ClipboardStore {
     private let colAppName = Expression<String>("app_name")
     private let colAppBundleId = Expression<String?>("app_bundle_id")
     private let colTabId = Expression<String>("tab_id")
+    private let colNote = Expression<String?>("note")
 
     init() {
         setupDatabase()
@@ -56,7 +57,10 @@ class ClipboardStore {
             t.column(colAppName)
             t.column(colAppBundleId)
             t.column(colTabId)
+            t.column(colNote)
         })
+        // Migration: add note column if upgrading from v1 schema
+        try? db.run(table.addColumn(colNote, defaultValue: nil))
     }
 
     func loadAll() -> [ClipboardItem] {
@@ -82,7 +86,8 @@ class ClipboardStore {
                 colTimestamp <- item.timestamp.timeIntervalSince1970,
                 colAppName <- item.appName,
                 colAppBundleId <- item.appBundleIdentifier,
-                colTabId <- item.tabId
+                colTabId <- item.tabId,
+                colNote <- item.note
             ))
         } catch {
             print("Failed to insert item: \(error)")
@@ -101,7 +106,8 @@ class ClipboardStore {
                 colTimestamp <- item.timestamp.timeIntervalSince1970,
                 colAppName <- item.appName,
                 colAppBundleId <- item.appBundleIdentifier,
-                colTabId <- item.tabId
+                colTabId <- item.tabId,
+                colNote <- item.note
             ))
         } catch {
             print("Failed to update item: \(error)")
@@ -153,7 +159,8 @@ class ClipboardStore {
             timestamp: timestamp,
             appName: row[colAppName],
             appBundleIdentifier: row[colAppBundleId],
-            tabId: row[colTabId]
+            tabId: row[colTabId],
+            note: row[colNote]
         )
     }
 

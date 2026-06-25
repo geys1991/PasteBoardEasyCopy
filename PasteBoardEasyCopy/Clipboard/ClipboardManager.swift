@@ -66,6 +66,12 @@ class ClipboardManager: ObservableObject {
       store.update(items[index])
   }
 
+  func setNote(id: UUID, note: String?) {
+      guard let index = items.firstIndex(where: { $0.id == id }) else { return }
+      items[index].note = note
+      store.update(items[index])
+  }
+
   func removeItem(at index: Int) {
       guard index < items.count else { return }
       let item = items[index]
