@@ -60,6 +60,12 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     menu.addItem(NSMenuItem.separator())
 
+    let clearItem = NSMenuItem(title: "清空全部", action: #selector(confirmClearAll), keyEquivalent: "")
+    clearItem.target = self
+    menu.addItem(clearItem)
+
+    menu.addItem(NSMenuItem.separator())
+
     let launchItem = NSMenuItem(title: "开机启动", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
     launchItem.target = self
     menu.addItem(launchItem)
@@ -87,6 +93,18 @@ class AppDelegate: NSObject, NSApplicationDelegate {
   
   @objc func togglePanel() {
     panelController.toggle()
+  }
+
+  @objc func confirmClearAll() {
+      let alert = NSAlert()
+      alert.messageText = "清空全部记录？"
+      alert.informativeText = "剪贴板历史会被删除，此操作不能撤销。"
+      alert.alertStyle = .warning
+      alert.addButton(withTitle: "清空")
+      alert.addButton(withTitle: "取消")
+      if alert.runModal() == .alertFirstButtonReturn {
+          viewModel.clearAll()
+      }
   }
 
   @objc func quitApp() {

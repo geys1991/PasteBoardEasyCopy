@@ -20,6 +20,7 @@ final class ClipboardViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
 
     var onItemCopied: (() -> Void)?
+    var onRequestClose: (() -> Void)?
 
     var currentTabItemCount: Int {
         items.filter { $0.tabId == selectedTabId }.count
@@ -52,11 +53,7 @@ final class ClipboardViewModel: ObservableObject {
     }
 
     func deleteTab(id: String) {
-        for i in 0..<clipboardManager.items.count {
-            if clipboardManager.items[i].tabId == id {
-                clipboardManager.items[i].tabId = "default"
-            }
-        }
+        clipboardManager.moveItems(fromTab: id, toTab: "default")
         tabManager.deleteTab(id: id)
         if selectedTabId == id {
             selectedTabId = "default"
@@ -66,14 +63,7 @@ final class ClipboardViewModel: ObservableObject {
     // MARK: - 条目操作
 
     func copyToClipboard(_ item: ClipboardItem) {
-        let pasteboard = NSPasteboard.general
-        pasteboard.clearContents()
-        switch item.content {
-        case .text(let str):
-            pasteboard.setString(str, forType: .string)
-        case .image(let data):
-            pasteboard.setData(data, forType: .png)
-        }
+        item.content.write(to: NSPasteboard.general)
         clipboardManager.updateChangeCount()
         onItemCopied?()
     }
@@ -86,8 +76,16 @@ final class ClipboardViewModel: ObservableObject {
         clipboardManager.setNote(id: id, note: note)
     }
 
-    func removeItem(at index: Int) {
-        clipboardManager.removeItem(at: index)
+    func setFavorite(id: UUID, isFavorite: Bool) {
+        clipboardManager.setFavorite(id: id, isFavorite: isFavorite)
+    }
+
+    func setPinned(id: UUID, isPinned: Bool) {
+        clipboardManager.setPinned(id: id, isPinned: isPinned)
+    }
+
+    func removeItem(id: UUID) {
+        clipboardManager.removeItem(id: id)
     }
 
     func clearAll() {

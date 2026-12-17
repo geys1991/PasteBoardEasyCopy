@@ -10,11 +10,54 @@ import SwiftUI
 import QuartzCore
 
 // 面板尺寸配置
-let sidebarWidth: CGFloat = 200       // 侧边栏宽度
-let headerHeight: CGFloat = 48        // 标题栏高度
-let contentHeight: CGFloat = 280      // 内容区域高度
-let footerHeight: CGFloat = 32        // 底部栏高度
+let sidebarWidth: CGFloat = 224       // 侧边栏宽度
+let headerHeight: CGFloat = 72        // 标题栏高度
+let contentHeight: CGFloat = 248      // 内容区域高度
+let footerHeight: CGFloat = 40        // 底部栏高度
 let panelHeight: CGFloat = headerHeight + contentHeight + footerHeight  // 总高度 360
+let panelCornerRadius: CGFloat = 20
+
+/// 窗口内容的根视图：子视图按连续圆角裁切，阴影跟着圆角走，避免直角窗口边缘露出来。
+final class SmoothPanelRootView: NSView {
+    private let hostedContent: NSView
+
+    init(content: NSView) {
+        hostedContent = content
+        super.init(frame: content.bounds)
+        wantsLayer = true
+        layer?.backgroundColor = NSColor.clear.cgColor
+        layer?.masksToBounds = false
+
+        hostedContent.wantsLayer = true
+        hostedContent.layer?.backgroundColor = NSColor.clear.cgColor
+        hostedContent.layer?.cornerRadius = panelCornerRadius
+        hostedContent.layer?.cornerCurve = .continuous
+        hostedContent.layer?.masksToBounds = true
+        hostedContent.autoresizingMask = [.width, .height]
+        addSubview(hostedContent)
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    override func layout() {
+        super.layout()
+        hostedContent.frame = bounds
+        guard let layer else { return }
+        layer.shadowPath = CGPath(
+            roundedRect: bounds,
+            cornerWidth: panelCornerRadius,
+            cornerHeight: panelCornerRadius,
+            transform: nil
+        )
+        layer.shadowColor = NSColor.black.withAlphaComponent(0.28).cgColor
+        layer.shadowOpacity = 1
+        layer.shadowRadius = 22
+        layer.shadowOffset = CGSize(width: 0, height: -8)
+        window?.invalidateShadow()
+    }
+}
 
 // NSPanel 子类：允许成为 key window，支持文本输入
 class FloatingPanel: NSPanel {
@@ -43,7 +86,7 @@ class FloatingPanelController: NSWindowController {
     panel.level = .floating
     panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
     panel.isMovable = false
-    panel.hasShadow = true
+    panel.hasShadow = false
     panel.backgroundColor = .clear
     panel.isOpaque = false
 
@@ -54,8 +97,12 @@ class FloatingPanelController: NSWindowController {
         self?.hide()
       }
     }
+    viewModel.onRequestClose = { [weak self] in
+      self?.hide()
+    }
 
-    panel.contentView = NSHostingView(rootView: FloatingClipboardPanel(viewModel: viewModel))
+    let hosting = NSHostingView(rootView: FloatingClipboardPanel(viewModel: viewModel))
+    panel.contentView = SmoothPanelRootView(content: hosting)
   }
 
   required init?(coder: NSCoder) {

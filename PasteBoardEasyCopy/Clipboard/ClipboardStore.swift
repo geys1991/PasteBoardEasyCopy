@@ -25,6 +25,9 @@ class ClipboardStore {
     private let colAppBundleId = Expression<String?>("app_bundle_id")
     private let colTabId = Expression<String>("tab_id")
     private let colNote = Expression<String?>("note")
+    private let colFavorite = Expression<Bool>("is_favorite")
+    private let colPinned = Expression<Bool>("is_pinned")
+    private let colPinnedAt = Expression<Double?>("pinned_at")
 
     init() {
         setupDatabase()
@@ -58,9 +61,15 @@ class ClipboardStore {
             t.column(colAppBundleId)
             t.column(colTabId)
             t.column(colNote)
+            t.column(colFavorite, defaultValue: false)
+            t.column(colPinned, defaultValue: false)
+            t.column(colPinnedAt)
         })
-        // Migration: add note column if upgrading from v1 schema
+        // Migration: add columns when upgrading older schemas
         try? db.run(table.addColumn(colNote, defaultValue: nil))
+        try? db.run(table.addColumn(colFavorite, defaultValue: false))
+        try? db.run(table.addColumn(colPinned, defaultValue: false))
+        try? db.run(table.addColumn(colPinnedAt))
     }
 
     func loadAll() -> [ClipboardItem] {
@@ -87,7 +96,10 @@ class ClipboardStore {
                 colAppName <- item.appName,
                 colAppBundleId <- item.appBundleIdentifier,
                 colTabId <- item.tabId,
-                colNote <- item.note
+                colNote <- item.note,
+                colFavorite <- item.isFavorite,
+                colPinned <- item.isPinned,
+                colPinnedAt <- item.pinnedAt?.timeIntervalSince1970
             ))
         } catch {
             print("Failed to insert item: \(error)")
@@ -107,7 +119,10 @@ class ClipboardStore {
                 colAppName <- item.appName,
                 colAppBundleId <- item.appBundleIdentifier,
                 colTabId <- item.tabId,
-                colNote <- item.note
+                colNote <- item.note,
+                colFavorite <- item.isFavorite,
+                colPinned <- item.isPinned,
+                colPinnedAt <- item.pinnedAt?.timeIntervalSince1970
             ))
         } catch {
             print("Failed to update item: \(error)")
@@ -141,17 +156,14 @@ class ClipboardStore {
             return nil
         }
 
-        let content: ClipboardContent
-        switch row[colContentType] {
-        case "image":
-            if let data = row[colImageBlob] {
-                content = .image(data)
-            } else {
-                return nil
-            }
-        default:
-            content = .text(row[colTextValue] ?? "")
-        }
+        let content = contentFromColumns(
+            type: row[colContentType],
+            text: row[colTextValue],
+            blob: row[colImageBlob]
+        )
+        guard let content else { return nil }
+
+        let pinnedAt = row[colPinnedAt].map { Date(timeIntervalSince1970: $0) }
 
         return ClipboardItem(
             id: id,
@@ -160,7 +172,10 @@ class ClipboardStore {
             appName: row[colAppName],
             appBundleIdentifier: row[colAppBundleId],
             tabId: row[colTabId],
-            note: row[colNote]
+            note: row[colNote],
+            isFavorite: row[colFavorite],
+            isPinned: row[colPinned],
+            pinnedAt: pinnedAt
         )
     }
 
@@ -170,6 +185,40 @@ class ClipboardStore {
             return ("text", str, nil)
         case .image(let data):
             return ("image", nil, data)
+        case .file(let paths):
+            return ("file", paths.joined(separator: "\n"), nil)
+        case .link(let url):
+            return ("link", url.absoluteString, nil)
+        case .richText(let rtf, let plain):
+            return ("rich_text", plain, rtf)
+        case .html(let html, let plain):
+            return ("html", plain, html.data(using: .utf8))
+        case .color(let hex):
+            return ("color", hex, nil)
+        }
+    }
+
+    private func contentFromColumns(type: String, text: String?, blob: Data?) -> ClipboardContent? {
+        switch type {
+        case "image":
+            guard let blob else { return nil }
+            return .image(blob)
+        case "file":
+            let paths = (text ?? "").split(separator: "\n", omittingEmptySubsequences: true).map(String.init)
+            return .file(paths)
+        case "link":
+            guard let text, let url = URL(string: text) else { return nil }
+            return .link(url)
+        case "rich_text":
+            guard let blob else { return nil }
+            return .richText(rtf: blob, plain: text ?? "")
+        case "html":
+            let html = blob.flatMap { String(data: $0, encoding: .utf8) } ?? text ?? ""
+            return .html(html: html, plain: text ?? "")
+        case "color":
+            return .color(text ?? "#000000")
+        default:
+            return .text(text ?? "")
         }
     }
 }
